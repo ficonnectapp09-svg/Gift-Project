@@ -15,9 +15,9 @@ export function validateSchema(schema: ZodTypeAny, source: 'body' | 'query' | 'p
     if (source === 'body') {
       req.body = result.data;
     } else if (source === 'query') {
-      req.query = result.data;
+      req.query = result.data as Request['query'];
     } else {
-      req.params = result.data;
+      req.params = result.data as Request['params'];
     }
     next();
   };

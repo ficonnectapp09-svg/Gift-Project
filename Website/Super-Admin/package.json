@@ -1,0 +1,18 @@
+{
+  "name": "wedding-moi-super-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wedding Planning Super Admin Website (MERN Stack)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --prefix ../../Backend run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "npm --prefix ../../Backend run build",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "test:server": "npm --prefix ../../Backend test",
+    "test:client": "npm --prefix client test",
+    "test": "npm run test:server && npm run test:client",
+    "seed:init": "npm --prefix ../../Backend run seed:init"
+  }
+}

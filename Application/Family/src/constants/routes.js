@@ -1,0 +1,76 @@
+export const AUTH_ROUTES = {
+  SPLASH: 'Splash',
+  ONBOARDING: 'Onboarding',
+  ROLE_SELECTION: 'RoleSelection',
+  LOGIN: 'Login',
+  OTP_VERIFICATION: 'OtpVerification',
+  FORGOT_PASSWORD: 'ForgotPassword',
+  RESET_PASSWORD: 'ResetPassword',
+};
+
+export const FAMILY_TAB_ROUTES = {
+  HOME_TAB: 'FamilyHomeTab',
+  GUESTS_TAB: 'FamilyGuestsTab',
+  MOI_TAB: 'FamilyMoiTab',
+  GIFTS_TAB: 'FamilyGiftsTab',
+  MORE_TAB: 'FamilyMoreTab',
+};
+
+export const COLLECTOR_TAB_ROUTES = {
+  HOME_TAB: 'CollectorHomeTab',
+  SCAN_TAB: 'CollectorScanTab',
+  HISTORY_TAB: 'CollectorHistoryTab',
+  REPORTS_TAB: 'CollectorReportsTab',
+  PROFILE_TAB: 'CollectorProfileTab',
+};
+
+export const FAMILY_ROUTES = {
+  DASHBOARD: 'FamilyDashboard',
+  WEDDING_PROFILE: 'WeddingProfile',
+  GUESTS_LIST: 'GuestsList',
+  GUEST_FORM: 'GuestForm',
+  GUEST_DETAILS: 'GuestDetails',
+  MOI_HUB: 'MoiHub',
+  MOI_CARDS: 'MoiCards',
+  GENERATE_MOI_CARDS: 'GenerateMoiCards',
+  MOI_CARD_DETAILS: 'MoiCardDetails',
+  MOI_COLLECTIONS: 'MoiCollections',
+  MOI_COLLECTION_DETAILS: 'MoiCollectionDetails',
+  COLLECTORS_LIST: 'CollectorsList',
+  COLLECTOR_FORM: 'CollectorForm',
+  COLLECTOR_DETAILS: 'CollectorDetails',
+  GIFTS_HUB: 'GiftsHub',
+  GIFT_FORM: 'GiftForm',
+  GIFT_DETAILS: 'GiftDetails',
+  GOLD_GIFTS: 'GoldGifts',
+  HONEYMOON: 'Honeymoon',
+  EVENTS: 'EventsSchedule',
+  EVENT_FORM: 'EventForm',
+  INVITATIONS: 'Invitations',
+  CONTACT_IMPORT: 'ContactImport',
+  RSVP: 'RSVP',
+  ATTENDANCE: 'Attendance',
+  REPORTS: 'FamilyReports',
+  NOTIFICATIONS: 'Notifications',
+  PROFILE: 'FamilyProfile',
+  EDIT_PROFILE: 'EditFamilyProfile',
+  SUPPORT: 'HelpSupport',
+  SETTINGS: 'Settings',
+  CHANGE_PASSWORD: 'ChangePassword',
+};
+
+export const COLLECTOR_ROUTES = {
+  DASHBOARD: 'CollectorDashboard',
+  ASSIGNED_WEDDING: 'AssignedWedding',
+  QR_SCANNER: 'QRScanner',
+  GUEST_VERIFICATION: 'GuestVerification',
+  COLLECTION_ENTRY: 'CollectionEntry',
+  COLLECTION_CONFIRMATION: 'CollectionConfirmation',
+  COLLECTION_HISTORY: 'CollectorHistory',
+  COLLECTION_DETAILS: 'CollectorCollectionDetails',
+  REPORTS: 'CollectorReports',
+  PROFILE: 'CollectorProfile',
+  NOTIFICATIONS: 'Notifications',
+  SETTINGS: 'Settings',
+  CHANGE_PASSWORD: 'ChangePassword',
+};

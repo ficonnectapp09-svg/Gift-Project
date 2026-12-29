@@ -1,0 +1,55 @@
+import mongoose, { Schema, Document, Types } from 'mongoose';
+import { FAMILY_SIDES, FamilySide, REFUND_STATUSES, TRANSACTION_STATUSES } from '../constants/enums.js';
+
+export interface IGiftContribution extends Document {
+  contributionCode: string;
+  registryId: Types.ObjectId;
+  weddingId: Types.ObjectId;
+  familySide: FamilySide;
+  guestId?: Types.ObjectId;
+  contributorUserId?: Types.ObjectId;
+  claimStatus: 'verified' | 'unclaimed' | 'claimed';
+  contributorName: string;
+  contributorPhone?: string;
+  contributorEmail?: string;
+  amount: number;
+  sponsorshipMode: 'full' | 'partial';
+  paymentMethod: string;
+  providerReference?: string;
+  paymentTransactionId?: Types.ObjectId;
+  status: (typeof TRANSACTION_STATUSES)[number];
+  refundStatus: (typeof REFUND_STATUSES)[number];
+  isEligible: boolean;
+  message?: string;
+  contributedAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const giftContributionSchema = new Schema<IGiftContribution>(
+  {
+    contributionCode: { type: String, required: true, unique: true, trim: true, index: true },
+    registryId: { type: Schema.Types.ObjectId, ref: 'GiftRegistry', required: true, index: true },
+    weddingId: { type: Schema.Types.ObjectId, ref: 'Wedding', required: true, index: true },
+    familySide: { type: String, enum: FAMILY_SIDES, required: true, index: true },
+    guestId: { type: Schema.Types.ObjectId, ref: 'Guest', index: true },
+    contributorUserId: { type: Schema.Types.ObjectId, ref: 'User', index: true },
+    claimStatus: { type: String, enum: ['verified', 'unclaimed', 'claimed'], default: 'unclaimed', index: true },
+    contributorName: { type: String, required: true, trim: true },
+    contributorPhone: { type: String, trim: true },
+    contributorEmail: { type: String, lowercase: true, trim: true },
+    amount: { type: Number, required: true, min: 1 },
+    sponsorshipMode: { type: String, enum: ['full', 'partial'], default: 'partial' },
+    paymentMethod: { type: String, required: true, trim: true },
+    providerReference: { type: String, trim: true },
+    paymentTransactionId: { type: Schema.Types.ObjectId, ref: 'PaymentTransaction' },
+    status: { type: String, enum: TRANSACTION_STATUSES, default: 'completed', index: true },
+    refundStatus: { type: String, enum: REFUND_STATUSES, default: 'none', index: true },
+    isEligible: { type: Boolean, default: true },
+    message: { type: String, trim: true },
+    contributedAt: { type: Date, default: Date.now, index: true },
+  },
+  { collection: 'gift_contributions', timestamps: true }
+);
+
+export const GiftContribution = mongoose.model<IGiftContribution>('GiftContribution', giftContributionSchema);

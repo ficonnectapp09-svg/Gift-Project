@@ -10,6 +10,9 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
   PUBLIC_WEB_URL: z.string().default('http://localhost:5176'),
+  FAMILY_WEB_URL: z.string().optional().default(''),
+  ORGANIZER_WEB_URL: z.string().optional().default(''),
+  SUPER_ADMIN_WEB_URL: z.string().optional().default(''),
   API_BASE_URL: z.string().default('http://localhost:5000/api/v1'),
   DEMO_LOGIN_ENABLED: z
     .string()

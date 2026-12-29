@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { Lock, Mail, ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -14,10 +14,11 @@ interface LoginForm {
 }
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { login, demoLogin } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [errorMsg, setErrorMsg] = useState('');
+  const [demoBusy, setDemoBusy] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
   const [resetMode, setResetMode] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
@@ -39,6 +40,20 @@ export function LoginPage() {
       navigate('/dashboard', { replace: true });
     } catch (err) {
       setErrorMsg(extractErrorMessage(err));
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setErrorMsg('');
+    setDemoBusy(true);
+    try {
+      await demoLogin();
+      showToast('Signed in with Demo Event Organizer account', 'success');
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      setErrorMsg(extractErrorMessage(err));
+    } finally {
+      setDemoBusy(false);
     }
   };
 
@@ -135,21 +150,27 @@ export function LoginPage() {
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          {import.meta.env.DEV && (
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => onSubmit({ identifier: 'alpha@org.com', password: 'Organizer@123' })}
-              className="w-full py-2 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition-colors disabled:opacity-60"
-            >
-              Quick Demo Login (Organizer Alpha)
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={isSubmitting || demoBusy}
+            onClick={handleDemoLogin}
+            className="w-full py-2.5 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition-colors disabled:opacity-60"
+          >
+            {demoBusy ? 'Signing in Demo Organizer...' : 'Quick Demo Login (Event Organizer)'}
+          </button>
         </form>
 
-        <p className="mt-6 text-center text-[11px] text-slate-500">
-          Only approved and active Event Organizers can access this portal.
-        </p>
+        <div className="mt-5 text-center space-y-2">
+          <p className="text-xs text-slate-600">
+            New Event Organizer?{' '}
+            <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+              Register as Event Organizer
+            </Link>
+          </p>
+          <p className="text-[11px] text-slate-500">
+            Only approved and active Event Organizers can access this portal.
+          </p>
+        </div>
       </div>
 
       <Modal open={forgotOpen} title={resetMode ? 'Reset Password' : 'Forgot Password'} onClose={() => setForgotOpen(false)}>

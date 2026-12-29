@@ -20,6 +20,16 @@ const organizerLoginSchema = z.object({
   password: z.string().min(6, 'Password is required'),
 });
 
+const organizerRegisterSchema = z.object({
+  fullName: z.string().trim().min(2, 'Full name is required').max(120),
+  email: z.string().trim().email('Valid email is required'),
+  phone: z.string().trim().min(10, 'Valid mobile number is required').max(20),
+  password: z.string().min(8, 'Password must be at least 8 characters').max(100),
+  companyName: z.string().trim().max(120).optional(),
+  city: z.string().trim().max(80).optional(),
+  state: z.string().trim().max(80).optional(),
+});
+
 const forgotPasswordSchema = z.object({
   email: z.string().trim().email('Valid email is required'),
 });
@@ -83,6 +93,26 @@ router.post(
     const result = await organizerPortalService.loginOrganizer(req.body.identifier, req.body.password, req);
     setAuthCookies(res, result.accessToken, result.refreshToken);
     res.json({ success: true, data: result });
+  })
+);
+
+router.post(
+  '/auth/demo-login',
+  authRateLimiter,
+  asyncHandler(async (req: Request, res: Response) => {
+    const result = await organizerPortalService.loginDemoOrganizer(req);
+    setAuthCookies(res, result.accessToken, result.refreshToken);
+    res.json({ success: true, data: result });
+  })
+);
+
+router.post(
+  '/auth/register',
+  authRateLimiter,
+  validateSchema(organizerRegisterSchema),
+  asyncHandler(async (req: Request, res: Response) => {
+    const result = await organizerPortalService.registerOrganizer(req.body, req);
+    res.status(201).json({ success: true, data: result });
   })
 );
 

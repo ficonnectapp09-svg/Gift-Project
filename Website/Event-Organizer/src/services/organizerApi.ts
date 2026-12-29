@@ -4,6 +4,17 @@ export const organizerApi = {
   // Auth
   login: (payload: { identifier: string; password: string }) =>
     apiClient.post('/organizer-portal/auth/login', payload).then((r) => r.data.data),
+  demoLogin: () =>
+    apiClient.post('/organizer-portal/auth/demo-login').then((r) => r.data.data),
+  register: (payload: {
+    fullName: string;
+    email: string;
+    phone: string;
+    password: string;
+    companyName?: string;
+    city?: string;
+    state?: string;
+  }) => apiClient.post('/organizer-portal/auth/register', payload).then((r) => r.data.data),
   logout: (allDevices = false) =>
     apiClient.post('/organizer-portal/auth/logout', { allDevices }).then((r) => r.data),
   me: () => apiClient.get('/organizer-portal/auth/me').then((r) => r.data.data),

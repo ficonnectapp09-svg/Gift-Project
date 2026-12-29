@@ -143,6 +143,178 @@ export async function loginOrganizer(identifier: string, password: string, req: 
   };
 }
 
+export async function loginDemoOrganizer(req: Request) {
+  const env = getEnv();
+  if (!env.DEMO_LOGIN_ENABLED) {
+    throw new AppError(403, 'Demo login is disabled in this environment.', 'DEMO_LOGIN_DISABLED');
+  }
+
+  const demoEmail = 'organizer.demo@giftproject.local';
+  const demoPhone = '9000000002';
+
+  let user = await User.findOne({ email: demoEmail });
+  if (!user) {
+    const passwordHash = await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10);
+    user = await User.create({
+      name: 'Demo Event Organizer',
+      email: demoEmail,
+      phone: demoPhone,
+      passwordHash,
+      userType: 'organizer',
+      status: 'active',
+      isDemo: true,
+    });
+  } else {
+    let changed = false;
+    if (user.userType !== 'organizer') {
+      user.userType = 'organizer';
+      changed = true;
+    }
+    if (user.status !== 'active') {
+      user.status = 'active';
+      changed = true;
+    }
+    if (!user.isDemo) {
+      user.isDemo = true;
+      changed = true;
+    }
+    if (changed) await user.save();
+  }
+
+  let organizer = await Organizer.findOne({ $or: [{ userId: user._id }, { email: demoEmail }] });
+  if (!organizer) {
+    organizer = await Organizer.create({
+      organizerCode: 'ORG-DEMO-01',
+      userId: user._id,
+      fullName: 'Demo Event Organizer',
+      companyName: 'Gift Project Demo Events',
+      email: demoEmail,
+      phone: demoPhone,
+      city: 'Chennai',
+      state: 'Tamil Nadu',
+      referralCode: 'ORG-DEMO',
+      approvalStatus: 'approved',
+      approvedAt: new Date(),
+      kycVerified: true,
+      isActive: true,
+    });
+  } else if (organizer.approvalStatus !== 'approved' || !organizer.isActive) {
+    organizer.approvalStatus = 'approved';
+    organizer.isActive = true;
+    organizer.userId = user._id;
+    await organizer.save();
+  }
+
+  user.lastLoginAt = new Date();
+  await user.save();
+
+  const tokens = buildTokens(user);
+
+  await recordAuditLog({
+    req,
+    userId: String(user._id),
+    userEmail: user.email,
+    role: 'organizer',
+    action: 'ORGANIZER_DEMO_LOGIN',
+    module: 'organizer_auth',
+    recordId: String(organizer._id),
+  });
+
+  return {
+    ...tokens,
+    user: {
+      id: String(user._id),
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      userType: user.userType,
+      isDemo: true,
+      avatarUrl: organizer.profilePhotoUrl || user.avatarUrl,
+      lastLoginAt: user.lastLoginAt,
+    },
+    organizer: {
+      id: String(organizer._id),
+      organizerCode: organizer.organizerCode,
+      fullName: organizer.fullName,
+      companyName: organizer.companyName,
+      referralCode: organizer.referralCode,
+      approvalStatus: organizer.approvalStatus,
+      kycVerified: organizer.kycVerified,
+      isActive: organizer.isActive,
+    },
+  };
+}
+
+export async function registerOrganizer(
+  input: {
+    fullName: string;
+    email: string;
+    phone: string;
+    password: string;
+    companyName?: string;
+    city?: string;
+    state?: string;
+  },
+  req: Request
+) {
+  const email = input.email.trim().toLowerCase();
+  const phone = normalizeIndianPhone(input.phone);
+  if (!phone) {
+    throw new AppError(400, 'Please enter a valid 10-digit mobile number.', 'INVALID_PHONE');
+  }
+
+  const [existingUser, existingOrg] = await Promise.all([
+    User.findOne({ $or: [{ email }, { phone }] }).lean(),
+    Organizer.findOne({ $or: [{ email }, { phone }] }).lean(),
+  ]);
+  if (existingUser || existingOrg) {
+    throw new AppError(409, 'An account with this email or mobile number already exists.', 'DUPLICATE_ACCOUNT');
+  }
+
+  const passwordHash = await bcrypt.hash(input.password, 12);
+  const user = await User.create({
+    name: input.fullName.trim(),
+    email,
+    phone,
+    passwordHash,
+    userType: 'organizer',
+    status: 'active',
+  });
+
+  const organizer = await Organizer.create({
+    organizerCode: generateCode('ORG'),
+    userId: user._id,
+    fullName: input.fullName.trim(),
+    companyName: input.companyName?.trim() || undefined,
+    email,
+    phone,
+    city: input.city?.trim() || undefined,
+    state: input.state?.trim() || undefined,
+    referralCode: generateCode('ORGREF'),
+    approvalStatus: 'pending',
+    kycVerified: false,
+    isActive: true,
+  });
+
+  await recordAuditLog({
+    req,
+    userId: String(user._id),
+    userEmail: email,
+    role: 'organizer',
+    action: 'ORGANIZER_REGISTERED',
+    module: 'organizer_auth',
+    recordId: String(organizer._id),
+  });
+
+  return {
+    organizerCode: organizer.organizerCode,
+    referralCode: organizer.referralCode,
+    approvalStatus: organizer.approvalStatus,
+    message:
+      'Registration submitted successfully. Your Event Organizer account is pending Super Admin approval before you can sign in.',
+  };
+}
+
 export async function refreshOrganizerTokens(refreshToken: string) {
   let payload: RefreshTokenPayload;
   try {

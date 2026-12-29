@@ -8,6 +8,7 @@ interface AuthContextValue {
   organizer: OrganizerProfile | null;
   loading: boolean;
   login: (identifier: string, password: string) => Promise<void>;
+  demoLogin: () => Promise<void>;
   logout: (allDevices?: boolean) => Promise<void>;
   refreshSession: () => Promise<void>;
 }
@@ -48,6 +49,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setOrganizer(data.organizer);
   };
 
+  const demoLogin = async () => {
+    const data = await organizerApi.demoLogin();
+    tokenStorage.setTokens(data.accessToken, data.refreshToken);
+    setUser(data.user);
+    setOrganizer(data.organizer);
+  };
+
   const logout = async (allDevices = false) => {
     try {
       await organizerApi.logout(allDevices);
@@ -61,7 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, organizer, loading, login, logout, refreshSession }}>
+    <AuthContext.Provider value={{ user, organizer, loading, login, demoLogin, logout, refreshSession }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,0 +1,95 @@
+import { Platform } from 'react-native';
+
+export const SPACING = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+  screenPadding: 16,
+  sectionGap: 16,
+  cardPadding: 16,
+  buttonGap: 12,
+  buttonHeight: 54,
+  inputHeight: 54,
+};
+
+export const RADIUS = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  full: 999,
+};
+
+export const TYPOGRAPHY = {
+  serif: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
+  sans: Platform.select({ ios: 'System', android: 'sans-serif', default: 'System' }),
+};
+
+export const LIGHT_THEME = {
+  mode: 'light',
+  colors: {
+    primary: '#780B2C',
+    primaryDark: '#490719',
+    secondary: '#D4AF37',
+    softGold: '#E8C981',
+    emerald: '#16803C',
+    background: '#FAF6ED',
+    surface: '#FFFFFF',
+    surfaceAlt: '#F3ECE0',
+    inputBg: '#FFFFFF',
+    inputBorder: '#E7DCCB',
+    text: '#211B1C',
+    textSecondary: '#70676A',
+    textMuted: '#70676A',
+    placeholder: '#9B9093',
+    border: '#E7DCCB',
+    success: '#16803C',
+    successBg: '#DCFCE7',
+    danger: '#B42318',
+    dangerBg: '#FEE4E2',
+    warningBg: '#FEF3C7',
+    warningText: '#78350F',
+    infoBg: '#F3ECE0',
+    mutedBg: '#3D3538',
+    white: '#FFFFFF',
+    tabBar: '#780B2C',
+    tabBarActive: '#D4AF37',
+    tabBarInactive: 'rgba(255,255,255,0.72)',
+  },
+};
+
+export const DARK_THEME = {
+  mode: 'dark',
+  colors: {
+    primary: '#A31C44',
+    primaryDark: '#490719',
+    secondary: '#D6B574',
+    softGold: '#E8C981',
+    emerald: '#22C55E',
+    background: '#141216',
+    surface: '#211D23',
+    surfaceAlt: '#2B252E',
+    inputBg: '#2A252D',
+    inputBorder: '#403840',
+    text: '#F8F5F6',
+    textSecondary: '#BDB5BB',
+    textMuted: '#BDB5BB',
+    placeholder: '#8C848B',
+    border: '#403840',
+    success: '#4ADE80',
+    successBg: '#064E3B',
+    danger: '#FCA5A5',
+    dangerBg: '#450A0A',
+    warningBg: '#3B2810',
+    warningText: '#E8C981',
+    infoBg: '#2B252E',
+    mutedBg: '#3A323D',
+    white: '#FFFFFF',
+    tabBar: '#2A0B15',
+    tabBarActive: '#D6B574',
+    tabBarInactive: 'rgba(248,245,246,0.65)',
+  },
+};

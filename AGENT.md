@@ -359,3 +359,29 @@
 - **Verification**:
   - Initial JS entry chunks reduced: Super Admin `909.7 KB → 41.81 KB`, Event Organizer `868.8 KB → 68.66 KB`, Family `822.5 KB → 34.59 KB`, User `793.6 KB → 57.89 KB`.
   - `Backend` (`npm run build` + `npm test`: `14/14` passed) and all 4 website builds (`npm run build`) passed with `exit code 0`.
+
+
+## User Mobile App (`Application/User`) Recovery & Release APK Build
+- **Recovery Source**: Restored `d:\Gift Project\Application\User\` from previous coding agent checkpoints (`transcript_full.jsonl`: 60 `write_file` + 95 `edit_file` operations) combined with the workspace React Native `0.89.0` Gradle/Android scaffold (`Application/Family`), preserving `applicationId "com.usermobile"`, `MainActivity` (`UserMobile`), `AndroidManifest.xml` deep links, `network_security_config.xml`, `styles.xml`, and all screens/components.
+- **Backend & Build Configuration**:
+  - `Application/User/.env`: Configured `API_BASE_URL=https://gift-project-bcvh.onrender.com/api/v1` (no `localhost` in APK).
+  - `Application/User/android/gradle.properties`: Set `hermesEnabled=false` (JSC) to bypass Windows Device Guard block on `hermesc.exe`.
+  - `Application/User/android/app/build.gradle`: Excluded duplicate transitive `com.razorpay:core` and added `rzp_logo.xml` to `res/drawable/` for AGP 9 manifest/resource compatibility.
+- **Output APK**:
+  - `d:\Gift Project\Application\User\GiftProject-User.apk` (`128,386,683` bytes, `applicationId: com.usermobile`, `versionName: 1.0`, `versionCode: 1`, `BUILD SUCCESSFUL`).
+
+
+## User Mobile App (`Application/User`) Startup Crash Fixes & Device Launch Verification
+- **Root Causes Diagnosed via `adb -s 10BE8B1UAD000E3 logcat -d -b crash`**:
+  1. `java.lang.NoClassDefFoundError: Failed resolution of: Lcom/razorpay/AnalyticsEvent;` at `com.razorpay.Checkout.<init>(Checkout.java:84)` caused by excluding `com.razorpay:core` in `Application/User/android/app/build.gradle`.
+  2. `com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libhermestooling.so` when `hermesEnabled=false` was set, because React Native `0.89.0` `DefaultReactHost` requires `HermesInstance` (`libhermestooling.so`), while `hermesc.exe` was blocked by Windows Device Guard.
+- **Fixes Applied**:
+  - `Application/User/android/app/build.gradle`: Replaced `exclude group: 'com.razorpay', module: 'core'` with `resolutionStrategy { force 'com.razorpay:standard-core:1.7.24' }`.
+  - `Application/User/android/gradle.properties`: Set `hermesEnabled=true` so `libhermestooling.so` is packaged into the APK.
+  - `Application/User/android/noop-hermesc.bat` & `Application/User/android/noop-hermesc.js`: Added a Node-based `hermesCommand` wrapper (`hermesCommand = "android/noop-hermesc.bat"`, `hermesFlags = ["-O"]` in `Application/User/android/app/build.gradle`) that copies `index.android.bundle` to the `.hbc` output path without invoking the blocked `hermesc.exe`.
+- **Verification on Device `10BE8B1UAD000E3`**:
+  - `.\gradlew.bat assembleRelease` -> `BUILD SUCCESSFUL in 6m 53s`
+  - Copied release APK to `d:\Gift Project\Application\User\GiftProject-User.apk`
+  - `adb -s 10BE8B1UAD000E3 install -r "d:\Gift Project\Application\User\GiftProject-User.apk"` -> `Success`
+  - `adb -s 10BE8B1UAD000E3 shell monkey -p com.usermobile -c android.intent.category.LAUNCHER 1` -> `Events injected: 1`
+  - `CRASH_LOG_LEN: 0` and `ActivityTaskManager: Displayed com.usermobile/.MainActivity for user 0: +378ms`

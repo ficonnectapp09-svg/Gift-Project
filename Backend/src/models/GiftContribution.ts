@@ -52,4 +52,9 @@ const giftContributionSchema = new Schema<IGiftContribution>(
   { collection: 'gift_contributions', timestamps: true }
 );
 
+giftContributionSchema.index({ contributorUserId: 1, contributedAt: -1 });
+giftContributionSchema.index({ weddingId: 1, familySide: 1, status: 1, contributedAt: -1 });
+giftContributionSchema.index({ contributorPhone: 1 });
+giftContributionSchema.index({ contributorEmail: 1 });
+
 export const GiftContribution = mongoose.model<IGiftContribution>('GiftContribution', giftContributionSchema);

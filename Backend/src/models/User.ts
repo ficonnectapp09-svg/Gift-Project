@@ -102,6 +102,8 @@ const userSchema = new Schema<IUser>(
   { collection: 'users', timestamps: true }
 );
 
+userSchema.index({ savedEventSlugs: 1 });
+
 userSchema.pre('save', function ensureGiftId(next) {
   if (!this.giftId && this._id) {
     this.giftId = `GP-${String(this._id).slice(-8).toUpperCase()}`;

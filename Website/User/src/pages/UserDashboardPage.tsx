@@ -29,8 +29,8 @@ export function UserDashboardPage() {
   const [storeModalOpen, setStoreModalOpen] = useState(false);
   const [platformNotice, setPlatformNotice] = useState('');
 
-  const load = async () => {
-    setLoading(true);
+  const load = React.useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setError('');
     try {
       const res = await userApi.getDashboard();
@@ -39,20 +39,28 @@ export function UserDashboardPage() {
         updateUser({ activeEventOwnerships: res.activeEventOwnerships });
       }
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Unable to load dashboard');
+      if (!silent) {
+        setError(err?.response?.data?.message || 'Unable to load dashboard');
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    load();
-    const onFocus = () => load();
-    window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
   }, []);
 
-  useRealtimeSync(true, load);
+  useEffect(() => {
+    void load(false);
+    const onFocus = () => {
+      if (!document.hidden) void load(true);
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [load]);
+
+  const handleRealtime = React.useCallback(() => {
+    void load(true);
+  }, [load]);
+
+  useRealtimeSync(true, handleRealtime);
 
   const handleOpenLink = (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,7 +92,7 @@ export function UserDashboardPage() {
     return (
       <div className="w-full max-w-none min-w-0 px-4 sm:px-5 lg:px-6 2xl:px-8 py-12 space-y-3">
         <p className="text-sm text-red-600">{error}</p>
-        <button type="button" onClick={load} className="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold">
+        <button type="button" onClick={() => void load(false)} className="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold">
           Retry
         </button>
       </div>

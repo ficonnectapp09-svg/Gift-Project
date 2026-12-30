@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -7,18 +8,24 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppLayout } from './components/AppLayout';
 
 import { LoginPage } from './pages/auth/LoginPage';
-import { ForgotResetPage, OtpPage, UnauthorizedPage } from './pages/auth/OtpPage';
-import { FamilyDashboardPage } from './pages/family/FamilyDashboardPage';
-import { FamilyGiftManagementPage } from './pages/family/FamilyGiftManagementPage';
-import { GuestsPage } from './pages/family/GuestsPage';
-import { CollectorsPage } from './pages/family/CollectorsPage';
-import { EventsInvitationsAttendancePage } from './pages/family/EventsInvitationsAttendancePage';
-import { FamilyReportsPage } from './pages/family/FamilyReportsPage';
-import { CollectorDashboardPage } from './pages/collector/CollectorDashboardPage';
-import { CollectorScanPage } from './pages/collector/CollectorScanPage';
-import { CollectorHistoryPage, CollectorReportsPage } from './pages/collector/CollectorHistoryReportsPage';
-import { HelpPage, NotificationsPage, ProfilePage, SettingsPage } from './pages/shared/SharedPages';
-import { PublicGreetingPage } from './pages/public/PublicGreetingPage';
+const ForgotResetPage = lazy(() => import('./pages/auth/OtpPage').then((m) => ({ default: m.ForgotResetPage })));
+const OtpPage = lazy(() => import('./pages/auth/OtpPage').then((m) => ({ default: m.OtpPage })));
+const UnauthorizedPage = lazy(() => import('./pages/auth/OtpPage').then((m) => ({ default: m.UnauthorizedPage })));
+const FamilyDashboardPage = lazy(() => import('./pages/family/FamilyDashboardPage').then((m) => ({ default: m.FamilyDashboardPage })));
+const FamilyGiftManagementPage = lazy(() => import('./pages/family/FamilyGiftManagementPage').then((m) => ({ default: m.FamilyGiftManagementPage })));
+const GuestsPage = lazy(() => import('./pages/family/GuestsPage').then((m) => ({ default: m.GuestsPage })));
+const CollectorsPage = lazy(() => import('./pages/family/CollectorsPage').then((m) => ({ default: m.CollectorsPage })));
+const EventsInvitationsAttendancePage = lazy(() => import('./pages/family/EventsInvitationsAttendancePage').then((m) => ({ default: m.EventsInvitationsAttendancePage })));
+const FamilyReportsPage = lazy(() => import('./pages/family/FamilyReportsPage').then((m) => ({ default: m.FamilyReportsPage })));
+const CollectorDashboardPage = lazy(() => import('./pages/collector/CollectorDashboardPage').then((m) => ({ default: m.CollectorDashboardPage })));
+const CollectorScanPage = lazy(() => import('./pages/collector/CollectorScanPage').then((m) => ({ default: m.CollectorScanPage })));
+const CollectorHistoryPage = lazy(() => import('./pages/collector/CollectorHistoryReportsPage').then((m) => ({ default: m.CollectorHistoryPage })));
+const CollectorReportsPage = lazy(() => import('./pages/collector/CollectorHistoryReportsPage').then((m) => ({ default: m.CollectorReportsPage })));
+const HelpPage = lazy(() => import('./pages/shared/SharedPages').then((m) => ({ default: m.HelpPage })));
+const NotificationsPage = lazy(() => import('./pages/shared/SharedPages').then((m) => ({ default: m.NotificationsPage })));
+const ProfilePage = lazy(() => import('./pages/shared/SharedPages').then((m) => ({ default: m.ProfilePage })));
+const SettingsPage = lazy(() => import('./pages/shared/SharedPages').then((m) => ({ default: m.SettingsPage })));
+const PublicGreetingPage = lazy(() => import('./pages/public/PublicGreetingPage').then((m) => ({ default: m.PublicGreetingPage })));
 
 const FAMILY_ROLES = [USER_ROLES.BRIDE_FAMILY, USER_ROLES.GROOM_FAMILY, USER_ROLES.HOST_FAMILY];
 const COLLECTOR_ROLES = [USER_ROLES.BRIDE_COLLECTOR, USER_ROLES.GROOM_COLLECTOR, USER_ROLES.HOST_COLLECTOR];
@@ -37,7 +44,8 @@ export function App() {
       <ToastProvider>
         <AuthProvider>
           <BrowserRouter>
-            <Routes>
+            <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading page...</div>}>
+              <Routes>
               <Route path="/" element={<RootRedirect />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/greet/:slug" element={<PublicGreetingPage />} />
@@ -221,6 +229,7 @@ export function App() {
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </Suspense>
           </BrowserRouter>
         </AuthProvider>
       </ToastProvider>

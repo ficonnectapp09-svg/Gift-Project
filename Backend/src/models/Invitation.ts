@@ -87,4 +87,7 @@ const invitationSchema = new Schema<IInvitation>(
   { collection: 'invitations', timestamps: true }
 );
 
+invitationSchema.index({ weddingId: 1, familySide: 1, status: 1, createdAt: -1 });
+invitationSchema.index({ targetUserId: 1, status: 1 });
+
 export const Invitation = mongoose.model<IInvitation>('Invitation', invitationSchema);

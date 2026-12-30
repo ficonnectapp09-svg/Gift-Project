@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -5,20 +6,20 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { LoginPage } from './pages/auth/LoginPage';
-import { RegisterPage } from './pages/auth/RegisterPage';
-import { DashboardPage } from './pages/dashboard/DashboardPage';
-import { ProfilePage } from './pages/profile/ProfilePage';
-import { ReferralCodePage } from './pages/referrals/ReferralCodePage';
-import { FamilyReferralsPage } from './pages/referrals/FamilyReferralsPage';
-import { WeddingsPage } from './pages/weddings/WeddingsPage';
-import { OnboardingPage } from './pages/onboarding/OnboardingPage';
-import { EarningsPage } from './pages/earnings/EarningsPage';
-import { CommissionHistoryPage } from './pages/commissions/CommissionHistoryPage';
-import { SettlementRequestsPage } from './pages/settlements/SettlementRequestsPage';
-import { PaymentHistoryPage } from './pages/payments/PaymentHistoryPage';
-import { NotificationsPage } from './pages/notifications/NotificationsPage';
-import { SupportPage } from './pages/support/SupportPage';
-import { SettingsPage } from './pages/settings/SettingsPage';
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage').then((m) => ({ default: m.RegisterPage })));
+const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
+const ProfilePage = lazy(() => import('./pages/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const ReferralCodePage = lazy(() => import('./pages/referrals/ReferralCodePage').then((m) => ({ default: m.ReferralCodePage })));
+const FamilyReferralsPage = lazy(() => import('./pages/referrals/FamilyReferralsPage').then((m) => ({ default: m.FamilyReferralsPage })));
+const WeddingsPage = lazy(() => import('./pages/weddings/WeddingsPage').then((m) => ({ default: m.WeddingsPage })));
+const OnboardingPage = lazy(() => import('./pages/onboarding/OnboardingPage').then((m) => ({ default: m.OnboardingPage })));
+const EarningsPage = lazy(() => import('./pages/earnings/EarningsPage').then((m) => ({ default: m.EarningsPage })));
+const CommissionHistoryPage = lazy(() => import('./pages/commissions/CommissionHistoryPage').then((m) => ({ default: m.CommissionHistoryPage })));
+const SettlementRequestsPage = lazy(() => import('./pages/settlements/SettlementRequestsPage').then((m) => ({ default: m.SettlementRequestsPage })));
+const PaymentHistoryPage = lazy(() => import('./pages/payments/PaymentHistoryPage').then((m) => ({ default: m.PaymentHistoryPage })));
+const NotificationsPage = lazy(() => import('./pages/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+const SupportPage = lazy(() => import('./pages/support/SupportPage').then((m) => ({ default: m.SupportPage })));
+const SettingsPage = lazy(() => import('./pages/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
 export default function App() {
   return (
@@ -26,7 +27,8 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <BrowserRouter>
-            <Routes>
+            <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading page...</div>}>
+              <Routes>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route element={<ProtectedRoute />}>
@@ -48,6 +50,7 @@ export default function App() {
               </Route>
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
+            </Suspense>
           </BrowserRouter>
         </AuthProvider>
       </ToastProvider>

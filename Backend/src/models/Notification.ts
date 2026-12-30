@@ -49,4 +49,7 @@ const notificationSchema = new Schema<INotification>(
   { collection: 'notifications', timestamps: true }
 );
 
+notificationSchema.index({ recipientUserId: 1, isRead: 1 });
+notificationSchema.index({ recipientUserId: 1, createdAt: -1 });
+
 export const Notification = mongoose.model<INotification>('Notification', notificationSchema);

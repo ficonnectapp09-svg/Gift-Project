@@ -40,7 +40,7 @@ router.get(
     res.flushHeaders?.();
 
     const clientId = crypto.randomUUID();
-    registerSseClient(clientId, String(user._id), user.userType, res);
+    const unregister = registerSseClient(clientId, String(user._id), user.userType, res);
     res.write(`event: connected\ndata: ${JSON.stringify({ clientId, userId: String(user._id) })}\n\n`);
 
     const keepAlive = setInterval(() => {
@@ -48,12 +48,16 @@ router.get(
         res.write(': keepalive\n\n');
       } catch {
         clearInterval(keepAlive);
+        unregister();
       }
     }, 25000);
 
-    res.on('close', () => {
+    const onEnd = () => {
       clearInterval(keepAlive);
-    });
+      unregister();
+    };
+    res.on('close', onEnd);
+    res.on('error', onEnd);
   })
 );
 

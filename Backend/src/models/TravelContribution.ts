@@ -52,6 +52,11 @@ const travelContributionSchema = new Schema<ITravelContribution>(
   { collection: 'travel_contributions', timestamps: true }
 );
 
+travelContributionSchema.index({ contributorUserId: 1, contributedAt: -1 });
+travelContributionSchema.index({ weddingId: 1, familySide: 1, status: 1, contributedAt: -1 });
+travelContributionSchema.index({ contributorPhone: 1 });
+travelContributionSchema.index({ contributorEmail: 1 });
+
 export const TravelContribution = mongoose.model<ITravelContribution>(
   'TravelContribution',
   travelContributionSchema

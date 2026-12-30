@@ -84,6 +84,8 @@ invitationRecipientSchema.index(
   { weddingId: 1, familySide: 1, email: 1 },
   { unique: true, partialFilterExpression: { email: { $type: 'string', $gt: '' } } }
 );
+invitationRecipientSchema.index({ phone: 1, invitationStatus: 1 });
+invitationRecipientSchema.index({ email: 1, invitationStatus: 1 });
 
 export const InvitationRecipient = mongoose.model<IInvitationRecipient>(
   'InvitationRecipient',

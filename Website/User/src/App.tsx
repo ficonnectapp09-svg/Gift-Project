@@ -1,29 +1,27 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import { ForgotPasswordPage, LoginPage, RegisterPage } from './pages/AuthPages';
-import { EventInvitationPage } from './pages/EventInvitationPage';
 import { LandingPage } from './pages/LandingPage';
-import { ScanQrPage } from './pages/ScanQrPage';
-import {
-  GiftRelationshipsPage,
-  GiftsReceivedPage,
-  MyEventHistoryPage,
-  RegisterEventPage,
-} from './pages/EventLifecyclePages';
-import { UserEventsModulePage } from './pages/UserEventsModulePage';
-import { UserGiftsModulePage } from './pages/UserGiftsModulePage';
-import { UserHistoryModulePage } from './pages/UserHistoryModulePage';
-import {
-  FamilyHistoryPage,
-  HelpSupportPage,
-  MyContributionsPage,
-  MyInvitationsAndEventsPage,
-  NotificationsPage,
-  ProfileSettingsPage,
-} from './pages/UserPortalPages';
+const ForgotPasswordPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.ForgotPasswordPage })));
+const LoginPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.RegisterPage })));
+const EventInvitationPage = lazy(() => import('./pages/EventInvitationPage').then((m) => ({ default: m.EventInvitationPage })));
+const ScanQrPage = lazy(() => import('./pages/ScanQrPage').then((m) => ({ default: m.ScanQrPage })));
+const GiftRelationshipsPage = lazy(() => import('./pages/EventLifecyclePages').then((m) => ({ default: m.GiftRelationshipsPage })));
+const GiftsReceivedPage = lazy(() => import('./pages/EventLifecyclePages').then((m) => ({ default: m.GiftsReceivedPage })));
+const MyEventHistoryPage = lazy(() => import('./pages/EventLifecyclePages').then((m) => ({ default: m.MyEventHistoryPage })));
+const RegisterEventPage = lazy(() => import('./pages/EventLifecyclePages').then((m) => ({ default: m.RegisterEventPage })));
+const UserEventsModulePage = lazy(() => import('./pages/UserEventsModulePage').then((m) => ({ default: m.UserEventsModulePage })));
+const UserGiftsModulePage = lazy(() => import('./pages/UserGiftsModulePage').then((m) => ({ default: m.UserGiftsModulePage })));
+const UserHistoryModulePage = lazy(() => import('./pages/UserHistoryModulePage').then((m) => ({ default: m.UserHistoryModulePage })));
+const FamilyHistoryPage = lazy(() => import('./pages/UserPortalPages').then((m) => ({ default: m.FamilyHistoryPage })));
+const HelpSupportPage = lazy(() => import('./pages/UserPortalPages').then((m) => ({ default: m.HelpSupportPage })));
+const MyContributionsPage = lazy(() => import('./pages/UserPortalPages').then((m) => ({ default: m.MyContributionsPage })));
+const MyInvitationsAndEventsPage = lazy(() => import('./pages/UserPortalPages').then((m) => ({ default: m.MyInvitationsAndEventsPage })));
+const NotificationsPage = lazy(() => import('./pages/UserPortalPages').then((m) => ({ default: m.NotificationsPage })));
+const ProfileSettingsPage = lazy(() => import('./pages/UserPortalPages').then((m) => ({ default: m.ProfileSettingsPage })));
 
 function ProtectedUserRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -43,7 +41,8 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <Layout>
-            <Routes>
+            <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading page...</div>}>
+              <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/invite/:slug" element={<EventInvitationPage />} />
               <Route path="/invite/:familySlug/:token" element={<EventInvitationPage />} />
@@ -152,6 +151,7 @@ export default function App() {
               />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </Suspense>
           </Layout>
         </BrowserRouter>
       </AuthProvider>

@@ -86,6 +86,10 @@ const moiTransactionSchema = new Schema<IMoiTransaction>(
 );
 
 moiTransactionSchema.index({ weddingId: 1, familySide: 1, transactionStatus: 1, transactedAt: -1 });
+moiTransactionSchema.index({ contributorUserId: 1, transactedAt: -1 });
+moiTransactionSchema.index({ recordedBy: 1, transactedAt: -1 });
+moiTransactionSchema.index({ contributorPhone: 1, transactedAt: -1 });
+moiTransactionSchema.index({ transactionStatus: 1, refundStatus: 1, category: 1, transactedAt: -1 });
 
 // Financial integrity safeguard: prevent deleting transactions via Mongoose delete hooks
 moiTransactionSchema.pre('deleteOne', function blockDelete(next) {

@@ -65,5 +65,8 @@ const goldGiftSchema = new Schema<IGoldGift>(
 );
 
 goldGiftSchema.index({ weddingId: 1, familySide: 1, createdAt: -1 });
+goldGiftSchema.index({ contributorUserId: 1, createdAt: -1 });
+goldGiftSchema.index({ recordedBy: 1, createdAt: -1 });
+goldGiftSchema.index({ donorPhone: 1, createdAt: -1 });
 
 export const GoldGift = mongoose.model<IGoldGift>('GoldGift', goldGiftSchema);

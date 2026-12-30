@@ -79,39 +79,48 @@ export function EventInvitationPage() {
     return msg || 'Unable to load invitation.';
   };
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (silent = false) => {
     if (!slug) {
       setError('Missing invitation link or event code.');
       setLoading(false);
       return;
     }
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError('');
     setErrorCode('');
     try {
       const res = await userApi.getPublicEvent(slug, referralCode || undefined);
       setData(res);
     } catch (err: any) {
-      setErrorCode(err?.response?.data?.code || '');
-      setError(formatInvitationError(err));
+      if (!silent) {
+        setErrorCode(err?.response?.data?.code || '');
+        setError(formatInvitationError(err));
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [slug, referralCode]);
 
   useEffect(() => {
-    setLoading(true);
-    load();
-    const onFocus = () => load();
+    void load(false);
+    const onFocus = () => {
+      if (!document.hidden) void load(true);
+    };
     window.addEventListener('focus', onFocus);
-    const interval = window.setInterval(load, 30000);
+    const interval = window.setInterval(() => {
+      if (!document.hidden) void load(true);
+    }, 30000);
     return () => {
       window.removeEventListener('focus', onFocus);
       window.clearInterval(interval);
     };
   }, [load]);
 
-  useRealtimeSync(isAuthenticated, load);
+  const handleRealtime = useCallback(() => {
+    void load(true);
+  }, [load]);
+
+  useRealtimeSync(isAuthenticated, handleRealtime);
 
   useEffect(() => {
     if (!isAuthenticated || !slug) return;
@@ -249,7 +258,7 @@ export function EventInvitationPage() {
               Register Event with Code
             </Link>
           )}
-          <button type="button" onClick={load} className="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold">
+          <button type="button" onClick={() => void load(false)} className="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold">
             {t('retry')}
           </button>
           <Link to="/" className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">
@@ -381,7 +390,7 @@ export function EventInvitationPage() {
         </div>
         <button
           type="button"
-          onClick={load}
+          onClick={() => void load(false)}
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
         >
           <RefreshCw className="w-3.5 h-3.5" /> {t('liveSync')}

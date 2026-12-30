@@ -22,6 +22,7 @@ export const tokenStorage = {
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 20000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -54,7 +55,7 @@ apiClient.interceptors.response.use(
         if (!refreshPromise) {
           const refreshToken = tokenStorage.getRefreshToken();
           refreshPromise = axios
-            .post(`${API_BASE_URL}/auth/refresh`, { refreshToken }, { withCredentials: true })
+            .post(`${API_BASE_URL}/auth/refresh`, { refreshToken }, { withCredentials: true, timeout: 15000 })
             .then((res) => {
               const newAccess = res.data?.data?.accessToken as string | undefined;
               const newRefresh = res.data?.data?.refreshToken as string | undefined;

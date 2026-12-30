@@ -24,6 +24,17 @@ const AuthContext = createContext<AuthContextValue>({
   updateUser: () => {},
 });
 
+function isJwtExpired(token: string): boolean {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return true;
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return typeof payload.exp === 'number' && payload.exp * 1000 < Date.now() - 5000;
+  } catch {
+    return true;
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -33,7 +44,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
     });
     const token = localStorage.getItem('user_web_token');
-    if (!token) {
+    const refreshToken = localStorage.getItem('user_web_refresh_token');
+    if (!token || (isJwtExpired(token) && !refreshToken)) {
+      localStorage.removeItem('user_web_token');
       setIsLoading(false);
       return;
     }

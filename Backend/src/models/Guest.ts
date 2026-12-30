@@ -72,6 +72,10 @@ const guestSchema = new Schema<IGuest>(
 );
 
 guestSchema.index({ weddingId: 1, familySide: 1, rsvpStatus: 1 });
+guestSchema.index({ weddingId: 1, familySide: 1, isArchived: 1, createdAt: -1 });
+guestSchema.index({ userId: 1, isArchived: 1 });
+guestSchema.index({ phone: 1, isArchived: 1 });
+guestSchema.index({ email: 1, isArchived: 1 });
 guestSchema.index(
   { weddingId: 1, familySide: 1, userId: 1 },
   { unique: true, partialFilterExpression: { userId: { $exists: true } } }

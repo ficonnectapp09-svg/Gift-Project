@@ -87,14 +87,28 @@ export function SearchFilterBar({
   placeholder?: string;
   children?: React.ReactNode;
 }) {
+  const [localSearch, setLocalSearch] = React.useState(search);
+
+  React.useEffect(() => {
+    setLocalSearch(search);
+  }, [search]);
+
+  React.useEffect(() => {
+    if (localSearch === search) return;
+    const timer = window.setTimeout(() => {
+      onSearchChange(localSearch);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [localSearch, search, onSearchChange]);
+
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-3.5 mb-4 flex flex-col md:flex-row items-stretch md:items-center gap-3">
       <div className="relative flex-1 min-w-[220px]">
         <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           type="text"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
+          value={localSearch}
+          onChange={(e) => setLocalSearch(e.target.value)}
           placeholder={placeholder}
           className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
         />

@@ -1154,24 +1154,44 @@ export async function getOrganizerOnboardingTracker(organizerId: string) {
     .sort({ updatedAt: -1 })
     .lean();
 
-  const items = await Promise.all(
-    referrals.map(async (ref) => {
-      const wedding = ref.weddingId as unknown as {
-        _id: mongoose.Types.ObjectId;
-        weddingCode: string;
-        brideName: string;
-        groomName: string;
-        weddingDate: Date;
-        status: string;
-        approvedAt?: Date;
-        brideFamilyId?: mongoose.Types.ObjectId;
-        groomFamilyId?: mongoose.Types.ObjectId;
-      } | null;
+  const brideFamIds = new Set<string>();
+  const groomFamIds = new Set<string>();
+  for (const ref of referrals) {
+    const w = ref.weddingId as unknown as { brideFamilyId?: mongoose.Types.ObjectId; groomFamilyId?: mongoose.Types.ObjectId } | null;
+    if (w?.brideFamilyId) brideFamIds.add(String(w.brideFamilyId));
+    if (w?.groomFamilyId) groomFamIds.add(String(w.groomFamilyId));
+  }
 
-      const [brideFam, groomFam] = await Promise.all([
-        wedding?.brideFamilyId ? BrideFamily.findById(wedding.brideFamilyId).select('approvalStatus kycVerified updatedAt').lean() : null,
-        wedding?.groomFamilyId ? GroomFamily.findById(wedding.groomFamilyId).select('approvalStatus kycVerified updatedAt').lean() : null,
-      ]);
+  const [brideFamilies, groomFamilies] = await Promise.all([
+    brideFamIds.size
+      ? BrideFamily.find({ _id: { $in: Array.from(brideFamIds) } })
+          .select('approvalStatus kycVerified updatedAt')
+          .lean()
+      : Promise.resolve([]),
+    groomFamIds.size
+      ? GroomFamily.find({ _id: { $in: Array.from(groomFamIds) } })
+          .select('approvalStatus kycVerified updatedAt')
+          .lean()
+      : Promise.resolve([]),
+  ]);
+  const brideMap = new Map(brideFamilies.map((b) => [String(b._id), b]));
+  const groomMap = new Map(groomFamilies.map((g) => [String(g._id), g]));
+
+  const items = referrals.map((ref) => {
+    const wedding = ref.weddingId as unknown as {
+      _id: mongoose.Types.ObjectId;
+      weddingCode: string;
+      brideName: string;
+      groomName: string;
+      weddingDate: Date;
+      status: string;
+      approvedAt?: Date;
+      brideFamilyId?: mongoose.Types.ObjectId;
+      groomFamilyId?: mongoose.Types.ObjectId;
+    } | null;
+
+    const brideFam = wedding?.brideFamilyId ? brideMap.get(String(wedding.brideFamilyId)) || null : null;
+    const groomFam = wedding?.groomFamilyId ? groomMap.get(String(wedding.groomFamilyId)) || null : null;
 
       const familyVerified = Boolean(
         (brideFam && brideFam.approvalStatus === 'approved') || (groomFam && groomFam.approvalStatus === 'approved')
@@ -1220,8 +1240,7 @@ export async function getOrganizerOnboardingTracker(organizerId: string) {
         totalStages: 10,
         lastUpdatedAt: ref.updatedAt,
       };
-    })
-  );
+    });
 
   return items;
 }

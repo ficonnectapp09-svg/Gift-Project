@@ -61,6 +61,9 @@ const organizerCommissionSchema = new Schema<IOrganizerCommission>(
   { collection: 'organizer_commissions', timestamps: true }
 );
 
+organizerCommissionSchema.index({ organizerId: 1, eligibilityStatus: 1, settlementStatus: 1, createdAt: -1 });
+organizerCommissionSchema.index({ organizerId: 1, weddingId: 1 });
+
 export const OrganizerCommission = mongoose.model<IOrganizerCommission>(
   'OrganizerCommission',
   organizerCommissionSchema

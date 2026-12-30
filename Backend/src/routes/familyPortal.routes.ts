@@ -66,12 +66,19 @@ router.get(
       req.user?.userType === 'host_family';
 
     const [wedding, guests, cards, transactions, assignments, gifts, collectionQr, referral, analytics, ownerUser, ownerAssignment] = await Promise.all([
-      Wedding.findById(weddingId).lean(),
-      Guest.find({ weddingId, familySide, isArchived: false }).lean(),
-      MoiCard.find({ weddingId, familySide }).lean(),
-      MoiTransaction.find({ weddingId, familySide }).sort({ createdAt: -1 }).lean(),
-      CollectionAssignment.find({ weddingId, familySideAccess: { $in: [familySide, 'both'] } }).lean(),
-      GiftRegistry.find({ weddingId, familySide }).lean(),
+      Wedding.findById(weddingId)
+        .select('weddingCode eventTypeCode eventName eventStructure brideName groomName honoreeName weddingDate weddingTime venue district state status brideFamilyId groomFamilyId hostFamilyId')
+        .lean(),
+      Guest.find({ weddingId, familySide, isArchived: false }).select('rsvpStatus attended').lean(),
+      MoiCard.find({ weddingId, familySide }).select('cardCode status').lean(),
+      MoiTransaction.find({ weddingId, familySide })
+        .select('transactionId contributorName amount category paymentMethod transactionStatus createdAt')
+        .sort({ createdAt: -1 })
+        .lean(),
+      CollectionAssignment.find({ weddingId, familySideAccess: { $in: [familySide, 'both'] } })
+        .select('collectorUserId status')
+        .lean(),
+      GiftRegistry.find({ weddingId, familySide }).select('targetAmount confirmedAmount').lean(),
       CollectionQr.findOne({ weddingId, familySide, status: 'active' }).select('qrCodeId publicSlug status').lean(),
       generateOrGetMemberReferral({
         weddingId,

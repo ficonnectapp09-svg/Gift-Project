@@ -338,3 +338,24 @@
   - Updated `UserGiftsModulePage.tsx` (`flex-wrap` tabs), `UserEventsModulePage.tsx` (`grid-cols-1 sm:grid-cols-3` + `dark:` text/bg), `UserHistoryModulePage.tsx` (`dark:` text/bg), and `ScanQrPage.tsx` (`min-w-0` input).
 - **Verification**:
   - Production builds (`npm run build`) passed (`exit code 0`) for `Website/Super-Admin/client`, `Website/Event-Organizer`, `Website/Family-Website`, and `Website/User`.
+
+
+## Performance Optimization Across Backend, MongoDB & All 4 Websites (Approved & Verified)
+- **MongoDB Compound Indexes (`Backend/src/models/*.ts`)**:
+  - Added compound indexes on hot query paths in `GiftContribution.ts`, `TravelContribution.ts`, `MoiTransaction.ts`, `GoldGift.ts`, `Notification.ts`, `Invitation.ts`, `Guest.ts`, `InvitationRecipient.ts`, `OrganizerCommission.ts`, and `User.ts` (`savedEventSlugs`).
+- **Backend Route, Service & SSE Optimizations (`Backend/src`)**:
+  - `services/realtime.service.ts` & `routes/realtime.routes.ts`: Indexed SSE clients by `userId` (`Map<string, Set<string>>`) + `adminClientIds`, capped per-user SSE connections (`5`), added `error`/keepalive cleanup, and parallelized family lookups + `Promise.allSettled` notifications.
+  - `routes/userPortal.routes.ts`: Removed duplicate `EventOwnerAssignment` queries in `/dashboard` and parallelized missing `CollectionQr` generation with `Promise.all`.
+  - `routes/familyPortal.routes.ts`: Added `.select(...)` projections to `Wedding`, `Guest`, `MoiCard`, `MoiTransaction`, `CollectionAssignment`, and `GiftRegistry` in `/dashboard`.
+  - `services/organizerPortal.service.ts`: Batched `BrideFamily`/`GroomFamily` lookups in `getOrganizerOnboardingTracker` using `$in` + `.lean()`.
+- **Frontend Lifecycle, Auth, Debounce & Code Splitting (All 4 Websites)**:
+  - Added `timeout: 20000` on `apiClient` and `15000` on `/auth/refresh` in `Super-Admin/client/src/api/client.ts` and `Event-Organizer/src/services/apiClient.ts`.
+  - Fixed `useRealtimeSync.ts` token keys (`moi_super_admin_access_token` / `moi_organizer_access_token`), `useRef` callback stability, and `onerror` cleanup.
+  - Added `isJwtExpired` pre-flight check in `User/src/context/AuthContext.tsx`.
+  - Replaced `setLoading(true)` background flashes in `UserDashboardPage.tsx` and `EventInvitationPage.tsx` with `silent` background refreshes and `document.hidden` guards on 30s polling.
+  - Replaced `window.location.reload()` in `FamilyDashboardPage.tsx` with SPA state refresh (`void load()`).
+  - Added 300ms debounce to `SearchFilterBar` in `Super-Admin/client/src/components/common/PageControls.tsx`.
+  - Added `React.lazy` + `<Suspense>` route splitting in `App.tsx` and `manualChunks` vendor splitting in `vite.config.ts` across all 4 websites.
+- **Verification**:
+  - Initial JS entry chunks reduced: Super Admin `909.7 KB → 41.81 KB`, Event Organizer `868.8 KB → 68.66 KB`, Family `822.5 KB → 34.59 KB`, User `793.6 KB → 57.89 KB`.
+  - `Backend` (`npm run build` + `npm test`: `14/14` passed) and all 4 website builds (`npm run build`) passed with `exit code 0`.

@@ -273,7 +273,7 @@ export function FamilyDashboardPage() {
               value={sessionStorage.getItem('family_active_wedding_id') || ''}
               onChange={(e) => {
                 sessionStorage.setItem('family_active_wedding_id', e.target.value);
-                window.location.reload();
+                void load();
               }}
               className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#E8E7E4] text-xs font-semibold"
               aria-label="Switch Active Event"
@@ -301,7 +301,7 @@ export function FamilyDashboardPage() {
                   return;
                 }
                 await familyLifecycleApi.completeEvent();
-                window.location.reload();
+                void load();
               }}
               className="px-3 py-1.5 rounded-xl border border-[#E8E7E4] bg-white hover:bg-[#FAF9F6] text-[#17171C] text-xs font-semibold"
             >

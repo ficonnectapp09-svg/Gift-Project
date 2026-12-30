@@ -406,18 +406,34 @@ router.get(
       .lean();
 
     for (const ev of rawEvents) {
-      if (['approved', 'upcoming', 'ongoing'].includes(String(ev.status)) && !qrs.some((q) => String(q.weddingId) === String(ev._id))) {
-        const famId = ev.hostFamilyId || ev.brideFamilyId || ev.groomFamilyId;
-        const side = ev.hostFamilyId ? 'host' : ev.brideFamilyId ? 'bride' : 'groom';
-        if (famId) {
+      // parallelize missing QR generation below
+      void ev;
+    }
+    const missingQrEvents = rawEvents.filter(
+      (ev) =>
+        ['approved', 'upcoming', 'ongoing'].includes(String(ev.status)) &&
+        !qrs.some((q) => String(q.weddingId) === String(ev._id))
+    );
+    if (missingQrEvents.length > 0) {
+      const createdQrs = await Promise.all(
+        missingQrEvents.map(async (ev) => {
+          const famId = ev.hostFamilyId || ev.brideFamilyId || ev.groomFamilyId;
+          const side = ev.hostFamilyId ? 'host' : ev.brideFamilyId ? 'bride' : 'groom';
+          if (!famId) return null;
           const createdQr = await getOrCreateActiveCollectionQr({
             weddingId: String(ev._id),
             familyId: String(famId),
             familySide: side,
           });
-          qrs = [...qrs, { weddingId: ev._id, familySide: createdQr.familySide, publicSlug: createdQr.publicSlug, qrCodeId: createdQr.qrCodeId } as never];
-        }
-      }
+          return {
+            weddingId: ev._id,
+            familySide: createdQr.familySide,
+            publicSlug: createdQr.publicSlug,
+            qrCodeId: createdQr.qrCodeId,
+          };
+        })
+      );
+      qrs = [...qrs, ...(createdQrs.filter(Boolean) as never[])];
     }
 
     const sorted = classifyAndSortEvents(rawEvents);
@@ -429,7 +445,6 @@ router.get(
     const totalReceivedMonetary = confirmedReceived.reduce((sum, i) => sum + (i.isPhysicalGift ? 0 : i.amount), 0);
     const totalEvents = new Set(confirmedItems.map((i) => String((i.event as { _id?: unknown })?._id || '')).filter(Boolean)).size;
     const totalFamilies = new Set(confirmedItems.map((i) => i.familyId).filter(Boolean)).size;
-    const activeOwnedCount = await EventOwnerAssignment.countDocuments({ userId: req.user!.id, status: 'active' });
     const rawAssignments = await EventOwnerAssignment.find({
       userId: req.user!.id,
       status: { $in: ['active', 'pending'] },

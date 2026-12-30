@@ -107,7 +107,7 @@ export function GoldRatesPage() {
         ) : (
           <div className="divide-y divide-slate-100 text-sm">
             {gifts.map((g) => (
-              <div key={String(g._id)} className="py-2 flex justify-between">
+              <div key={String(g._id)} className="py-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-medium text-slate-900">{String(g.itemName)}</span> — {String(g.donorName)} ({String(g.purity)})
                 </div>

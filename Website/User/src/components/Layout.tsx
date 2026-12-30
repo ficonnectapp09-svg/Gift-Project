@@ -40,12 +40,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       ];
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#FAF9F6] dark:bg-slate-950 text-[#17171C] dark:text-slate-100">
+    <div className="min-h-[100dvh] flex flex-col bg-[#FAF9F6] dark:bg-slate-950 text-[#17171C] dark:text-slate-100">
       <header className="sticky top-0 z-30 border-b border-[#E8E7E4] dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div className="w-full max-w-none min-w-0 px-4 sm:px-5 lg:px-6 2xl:px-8 h-[72px] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <img src="/logo.png" alt="Gift Project" className="w-9 h-9 object-contain" />
-            <span className="text-lg font-bold tracking-tight text-[#17171C] dark:text-white">{t('brand')}</span>
+        <div className="w-full max-w-none min-w-0 px-3 sm:px-5 lg:px-6 2xl:px-8 h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <img src="/logo.png" alt="Gift Project" className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" />
+            <span className="text-sm sm:text-lg font-bold tracking-tight text-[#17171C] dark:text-white truncate">{t('brand')}</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-6 h-full">
@@ -70,11 +70,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {isAuthenticated && (
               <Link
                 to="/notifications"
-                className="relative p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="relative p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0"
                 title={t('notifications')}
               >
                 <Bell className="w-4 h-4" />
@@ -89,16 +89,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setLanguage(language === 'en' ? 'ta' : 'en')}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1 sm:gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0"
             >
-              <Globe className="w-3.5 h-3.5" />
+              <Globe className="w-3.5 h-3.5 shrink-0" />
               {language === 'en' ? 'தமிழ்' : 'EN'}
             </button>
 
             <button
               type="button"
               onClick={toggleDark}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0"
               aria-label="Toggle theme"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -125,7 +125,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 shrink-0"
               aria-label="Toggle menu"
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -134,7 +134,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {open && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1 bg-white dark:bg-slate-900">
+          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1 bg-white dark:bg-slate-900 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain">
             {navItems.map((item) => (
               <Link
                 key={item.to}

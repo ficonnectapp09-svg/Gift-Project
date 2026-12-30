@@ -71,7 +71,7 @@ export function UserGiftsModulePage({ defaultTab = 'received' }: { defaultTab?: 
             Track lifetime gifts received across owned events, outgoing gifts given, and verified person-wise gift relationships.
           </p>
         </div>
-        <div className="flex gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-[#E8E7E4] dark:border-slate-800">
+        <div className="flex flex-wrap gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-[#E8E7E4] dark:border-slate-800">
           <button
             type="button"
             onClick={() => setTab('received')}

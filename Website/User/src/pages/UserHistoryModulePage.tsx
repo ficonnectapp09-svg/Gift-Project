@@ -149,33 +149,33 @@ export function UserHistoryModulePage() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-xs">
-                  <div className="rounded-xl bg-[#FAF9F6] p-3">
-                    <p className="text-[#64748B]">Contributors</p>
-                    <p className="font-bold mt-0.5">{s.contributorCount ?? 0}</p>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-slate-800 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Contributors</p>
+                    <p className="font-bold text-[#17171C] dark:text-white mt-0.5">{s.contributorCount ?? 0}</p>
                   </div>
-                  <div className="rounded-xl bg-[#E2F3EB] p-3">
-                    <p className="text-[#64748B]">Total Moi</p>
-                    <p className="font-bold text-[#075A46] mt-0.5">₹{Number(s.totalConfirmedMoi || 0).toLocaleString('en-IN')}</p>
+                  <div className="rounded-xl bg-[#E2F3EB] dark:bg-emerald-950/40 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Total Moi</p>
+                    <p className="font-bold text-[#075A46] dark:text-emerald-300 mt-0.5">₹{Number(s.totalConfirmedMoi || 0).toLocaleString('en-IN')}</p>
                   </div>
-                  <div className="rounded-xl bg-[#FAF9F6] p-3">
-                    <p className="text-[#64748B]">Online</p>
-                    <p className="font-bold mt-0.5">₹{Number(s.digitalTotal || 0).toLocaleString('en-IN')}</p>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-slate-800 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Online</p>
+                    <p className="font-bold text-[#17171C] dark:text-white mt-0.5">₹{Number(s.digitalTotal || 0).toLocaleString('en-IN')}</p>
                   </div>
-                  <div className="rounded-xl bg-[#FAF9F6] p-3">
-                    <p className="text-[#64748B]">Cash</p>
-                    <p className="font-bold mt-0.5">₹{Number(s.cashTotal || 0).toLocaleString('en-IN')}</p>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-slate-800 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Cash</p>
+                    <p className="font-bold text-[#17171C] dark:text-white mt-0.5">₹{Number(s.cashTotal || 0).toLocaleString('en-IN')}</p>
                   </div>
-                  <div className="rounded-xl bg-[#F6E4E8] p-3">
-                    <p className="text-[#64748B]">Products / Gold / Travel</p>
-                    <p className="font-bold mt-0.5">{s.productCount || 0} / {s.goldCount || 0} / {s.travelCount || 0}</p>
+                  <div className="rounded-xl bg-[#F6E4E8] dark:bg-rose-950/40 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Products / Gold / Travel</p>
+                    <p className="font-bold text-[#17171C] dark:text-white mt-0.5">{s.productCount || 0} / {s.goldCount || 0} / {s.travelCount || 0}</p>
                   </div>
-                  <div className="rounded-xl bg-[#FAF9F6] p-3">
-                    <p className="text-[#64748B]">Platform Fee</p>
-                    <p className="font-bold mt-0.5">₹{Number(s.platformCharges || 0).toLocaleString('en-IN')}</p>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-slate-800 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Platform Fee</p>
+                    <p className="font-bold text-[#17171C] dark:text-white mt-0.5">₹{Number(s.platformCharges || 0).toLocaleString('en-IN')}</p>
                   </div>
-                  <div className="rounded-xl bg-[#FAF9F6] p-3">
-                    <p className="text-[#64748B]">Refunds</p>
-                    <p className="font-bold mt-0.5">₹{Number(s.refundTotal || 0).toLocaleString('en-IN')}</p>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-slate-800 p-3">
+                    <p className="text-[#64748B] dark:text-slate-400">Refunds</p>
+                    <p className="font-bold text-[#17171C] dark:text-white mt-0.5">₹{Number(s.refundTotal || 0).toLocaleString('en-IN')}</p>
                   </div>
                   <div className="rounded-xl bg-[#FAF1DC] p-3">
                     <p className="text-[#64748B]">Settlement</p>

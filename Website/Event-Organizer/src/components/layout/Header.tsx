@@ -6,27 +6,27 @@ export function Header({ onMenuClick, title }: { onMenuClick: () => void; title:
   const { organizer, user } = useAuth();
 
   return (
-    <header className="h-[72px] shrink-0 bg-white border-b border-[#E8E7E4] px-4 sm:px-6 flex items-center justify-between z-30">
-      <div className="flex items-center gap-3">
+    <header className="h-[72px] shrink-0 bg-white border-b border-[#E8E7E4] px-4 sm:px-6 flex items-center justify-between gap-2 z-30">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           onClick={onMenuClick}
-          className="lg:hidden p-2 rounded-xl text-[#17171C] hover:bg-[#FAF9F6]"
+          className="lg:hidden p-2 rounded-xl text-[#17171C] hover:bg-[#FAF9F6] shrink-0"
           aria-label="Open menu"
         >
           <Menu className="w-5 h-5" />
         </button>
-        <Link to="/dashboard" className="flex items-center gap-2.5">
-          <img src="/logo.png" alt="Gift Project" className="w-9 h-9 object-contain" />
-          <span className="text-lg font-bold tracking-tight text-[#17171C]">Gift Project</span>
+        <Link to="/dashboard" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <img src="/logo.png" alt="Gift Project" className="w-9 h-9 object-contain shrink-0" />
+          <span className="text-base sm:text-lg font-bold tracking-tight text-[#17171C] truncate">Gift Project</span>
         </Link>
         {title ? (
-          <span className="hidden md:inline-block text-xs font-medium text-[#64748B] pl-3 border-l border-[#E8E7E4]">
+          <span className="hidden md:inline-block text-xs font-medium text-[#64748B] pl-3 border-l border-[#E8E7E4] truncate">
             {title}
           </span>
         ) : null}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {organizer?.kycVerified && (
           <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#E2F3EB] text-[#075A46] border border-[#E8E7E4]">
             <ShieldCheck className="w-3.5 h-3.5" />

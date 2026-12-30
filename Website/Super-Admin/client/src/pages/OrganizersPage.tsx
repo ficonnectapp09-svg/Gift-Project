@@ -230,8 +230,8 @@ export function OrganizersPage() {
               <h4 className="font-semibold text-slate-900 mb-2">Referred Weddings ({(details.referredWeddings as unknown[])?.length || 0})</h4>
               <div className="space-y-2">
                 {((details.referredWeddings as Record<string, unknown>[]) || []).map((w) => (
-                  <div key={String(w._id)} className="flex items-center justify-between p-3 border border-slate-200 rounded-lg text-xs">
-                    <div>
+                  <div key={String(w._id)} className="flex flex-wrap items-center justify-between gap-2 p-3 border border-slate-200 rounded-lg text-xs">
+                    <div className="min-w-0">
                       <strong>{String(w.weddingCode)}</strong> — {String(w.brideName)} & {String(w.groomName)} ({formatDate(String(w.weddingDate))})
                     </div>
                     <div className="flex items-center gap-2">
@@ -251,8 +251,8 @@ export function OrganizersPage() {
               <h4 className="font-semibold text-slate-900 mb-2">Commission History</h4>
               <div className="space-y-2">
                 {((details.commissions as Record<string, unknown>[]) || []).map((c) => (
-                  <div key={String(c._id)} className="flex items-center justify-between p-3 border border-slate-200 rounded-lg text-xs">
-                    <div>
+                  <div key={String(c._id)} className="flex flex-wrap items-center justify-between gap-2 p-3 border border-slate-200 rounded-lg text-xs">
+                    <div className="min-w-0">
                       <strong>{String(c.commissionCode)}</strong> • Rule: {String((c.ruleSnapshot as Record<string, unknown>)?.name)} • Basis: {formatINR(Number(c.basisAmount))}
                     </div>
                     <div className="flex items-center gap-2">

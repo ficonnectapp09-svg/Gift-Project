@@ -168,7 +168,7 @@ export function FinancePage() {
         title="Finance & Settlements"
         subtitle="Manage platform fees, organizer commissions, internal accounting ledger vs. confirmed bank payouts, refunds, and reconciliation"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => { setForm({ calculationType: 'percentage', percentageRate: 2.5, fixedAmount: 0, minEligibleAmount: 0 }); setRuleModal('commission'); }} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold hover:bg-slate-50">
               <Plus className="h-4 w-4" /> Commission Rule
             </button>

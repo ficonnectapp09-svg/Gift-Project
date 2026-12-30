@@ -47,8 +47,8 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-bride-900 via-bride-700 to-groom-800 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-ivory-50 dark:bg-slate-900 rounded-3xl shadow-2xl border border-gold-400/40 p-8">
+    <div className="min-h-[100dvh] bg-gradient-to-br from-bride-900 via-bride-700 to-groom-800 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-ivory-50 dark:bg-slate-900 rounded-3xl shadow-2xl border border-gold-400/40 p-5 sm:p-8">
         <div className="flex items-center justify-between mb-6">
           <FamilyLogo />
           <button
@@ -138,7 +138,7 @@ export function LoginPage() {
             <p className="text-[11px] font-bold uppercase tracking-wider text-center text-slate-400 mb-3">
               Quick Demo Login (4 Roles)
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {DEMO_ROLES.map((d) => (
                 <button
                   key={d.email}

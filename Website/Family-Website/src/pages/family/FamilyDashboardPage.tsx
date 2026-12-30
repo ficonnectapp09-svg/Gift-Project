@@ -456,17 +456,17 @@ export function FamilyDashboardPage() {
                 Open Lifetime Gift Hub
               </Link>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <Link to="/family/gift?section=lifetime-given" className="rounded-xl bg-[#F6E4E8]/70 p-3 hover:opacity-90">
-                <p className="text-[11px] text-[#64748B] font-medium">Lifetime Given</p>
-                <p className="text-base font-bold text-[#780B2C]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <Link to="/family/gift?section=lifetime-given" className="rounded-xl bg-[#F6E4E8]/70 dark:bg-rose-950/40 p-3 hover:opacity-90">
+                <p className="text-[11px] text-[#64748B] dark:text-slate-400 font-medium">Lifetime Given</p>
+                <p className="text-base font-bold text-[#780B2C] dark:text-rose-300">
                   {formatCurrency(data.lifetimeSummary.totalGivenMonetary)}
                 </p>
-                <p className="text-[10px] text-[#64748B]">{data.lifetimeSummary.totalGivenCount || 0} confirmed</p>
+                <p className="text-[10px] text-[#64748B] dark:text-slate-400">{data.lifetimeSummary.totalGivenCount || 0} confirmed</p>
               </Link>
-              <Link to="/family/gift?section=lifetime-received" className="rounded-xl bg-[#E2F3EB]/70 p-3 hover:opacity-90">
-                <p className="text-[11px] text-[#64748B] font-medium">Lifetime Received</p>
-                <p className="text-base font-bold text-[#075A46]">
+              <Link to="/family/gift?section=lifetime-received" className="rounded-xl bg-[#E2F3EB]/70 dark:bg-emerald-950/40 p-3 hover:opacity-90">
+                <p className="text-[11px] text-[#64748B] dark:text-slate-400 font-medium">Lifetime Received</p>
+                <p className="text-base font-bold text-[#075A46] dark:text-emerald-300">
                   {formatCurrency(data.lifetimeSummary.totalReceivedMonetary)}
                 </p>
                 <p className="text-[10px] text-[#64748B]">{data.lifetimeSummary.totalReceivedCount || 0} confirmed</p>
@@ -787,13 +787,13 @@ export function FamilyDashboardPage() {
       )}
 
       {secondFamilyOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-[#E8E7E4] p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#17171C] dark:text-white">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-[#E8E7E4] dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-xl my-auto max-h-[90dvh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-[#17171C] dark:text-white min-w-0 truncate">
                 Onboard {data?.secondFamilyOnboarding?.missingSide === 'groom' ? 'Groom' : 'Bride'} Family
               </h3>
-              <button type="button" onClick={() => setSecondFamilyOpen(false)} className="text-xs font-semibold text-slate-500">
+              <button type="button" onClick={() => setSecondFamilyOpen(false)} className="text-xs font-semibold text-slate-500 shrink-0">
                 Close
               </button>
             </div>
@@ -803,12 +803,12 @@ export function FamilyDashboardPage() {
                 value={secondLookupQuery}
                 onChange={(e) => setSecondLookupQuery(e.target.value)}
                 placeholder="Lookup existing user by Mobile or Gift ID (optional)"
-                className="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
               />
               <button
                 type="button"
                 onClick={handleLookupSecondUser}
-                className="px-3 py-2 rounded-xl bg-[#FAF1DC] text-[#9A6B11] text-xs font-bold"
+                className="px-3 py-2 rounded-xl bg-[#FAF1DC] text-[#9A6B11] text-xs font-bold shrink-0"
               >
                 Verify User
               </button>

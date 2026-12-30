@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#FAF9F6] text-[#17171C] font-sans antialiased;
+    @apply bg-[#FAF9F6] text-[#17171C] font-sans antialiased overflow-x-hidden;
   }
 }
 

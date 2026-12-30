@@ -180,14 +180,14 @@ export function SettlementRequestsPage() {
               />
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
             <p className="text-[11px] text-slate-500">
               Only approved commissions can be requested. Payouts are verified and processed by Super Admin Finance.
             </p>
             <button
               type="submit"
               disabled={submitting || (balanceInfo?.availableBalance ?? 0) <= 0}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold disabled:opacity-50 shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
               {submitting ? 'Submitting...' : 'Request Settlement'}

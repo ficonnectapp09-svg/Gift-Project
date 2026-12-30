@@ -183,12 +183,12 @@ export function ScanQrPage() {
               value={manualInput}
               onChange={(e) => setManualInput(e.target.value)}
               placeholder="https://.../invite/slug or code"
-              className="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
+              className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-xs"
             />
             <button
               type="submit"
               disabled={validating}
-              className="px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold disabled:opacity-60"
+              className="px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold disabled:opacity-60 shrink-0"
             >
               {validating ? '...' : 'Open'}
             </button>

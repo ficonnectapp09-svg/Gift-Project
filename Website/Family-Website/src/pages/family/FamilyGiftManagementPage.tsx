@@ -167,18 +167,18 @@ export function FamilyGiftManagementPage({
             <ErrorState message={overviewError} onRetry={loadOverview} />
           ) : (
             <>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <button
                   type="button"
                   onClick={() => handleSelectSection('collections')}
-                  className="text-left rounded-2xl bg-[#E2F3EB] border border-[#E8E7E4] p-4 hover:shadow-sm transition"
+                  className="text-left rounded-2xl bg-[#E2F3EB] dark:bg-emerald-950/40 border border-[#E8E7E4] dark:border-slate-800 p-4 hover:shadow-sm transition"
                 >
-                  <Wallet className="w-5 h-5 text-[#075A46] mb-1.5" />
-                  <div className="text-2xl font-bold text-[#17171C]">
+                  <Wallet className="w-5 h-5 text-[#075A46] dark:text-emerald-300 mb-1.5" />
+                  <div className="text-xl sm:text-2xl font-bold text-[#17171C] dark:text-white">
                     {formatCurrency(moiStats.totalCollection)}
                   </div>
-                  <div className="text-xs font-medium text-[#64748B]">Total Moi Collected</div>
-                  <div className="text-[11px] text-[#075A46] mt-1 font-semibold">
+                  <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">Total Moi Collected</div>
+                  <div className="text-[11px] text-[#075A46] dark:text-emerald-300 mt-1 font-semibold">
                     Cash: {formatCurrency(moiStats.totalCashMoi)} · Digital: {formatCurrency(moiStats.totalDigitalMoi)}
                   </div>
                 </button>
@@ -186,14 +186,14 @@ export function FamilyGiftManagementPage({
                 <button
                   type="button"
                   onClick={() => handleSelectSection('moi-cards')}
-                  className="text-left rounded-2xl bg-[#F6E4E8] border border-[#E8E7E4] p-4 hover:shadow-sm transition"
+                  className="text-left rounded-2xl bg-[#F6E4E8] dark:bg-rose-950/40 border border-[#E8E7E4] dark:border-slate-800 p-4 hover:shadow-sm transition"
                 >
-                  <QrCode className="w-5 h-5 text-[#780B2C] mb-1.5" />
-                  <div className="text-2xl font-bold text-[#17171C]">
+                  <QrCode className="w-5 h-5 text-[#780B2C] dark:text-rose-300 mb-1.5" />
+                  <div className="text-xl sm:text-2xl font-bold text-[#17171C] dark:text-white">
                     {formatNumber(moiStats.totalActiveCards || 0)}
                   </div>
-                  <div className="text-xs font-medium text-[#64748B]">Active Moi Cards</div>
-                  <div className="text-[11px] text-[#780B2C] mt-1 font-semibold">
+                  <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">Active Moi Cards</div>
+                  <div className="text-[11px] text-[#780B2C] dark:text-rose-300 mt-1 font-semibold">
                     QR: {overview?.collectionQr?.qrCodeId || 'Active Collection QR'}
                   </div>
                 </button>
@@ -201,14 +201,14 @@ export function FamilyGiftManagementPage({
                 <button
                   type="button"
                   onClick={() => handleSelectSection('registry')}
-                  className="text-left rounded-2xl bg-[#EEE9F6] border border-[#E8E7E4] p-4 hover:shadow-sm transition"
+                  className="text-left rounded-2xl bg-[#EEE9F6] dark:bg-indigo-950/40 border border-[#E8E7E4] dark:border-slate-800 p-4 hover:shadow-sm transition"
                 >
-                  <Gift className="w-5 h-5 text-[#5B21B6] mb-1.5" />
-                  <div className="text-2xl font-bold text-[#17171C]">
+                  <Gift className="w-5 h-5 text-[#5B21B6] dark:text-indigo-300 mb-1.5" />
+                  <div className="text-xl sm:text-2xl font-bold text-[#17171C] dark:text-white">
                     {formatCurrency(giftStats.totalGiftContributions)}
                   </div>
-                  <div className="text-xs font-medium text-[#64748B]">Registry Gifts</div>
-                  <div className="text-[11px] text-[#5B21B6] mt-1 font-semibold">
+                  <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">Registry Gifts</div>
+                  <div className="text-[11px] text-[#5B21B6] dark:text-indigo-300 mt-1 font-semibold">
                     Open Gift Registry →
                   </div>
                 </button>
@@ -216,14 +216,14 @@ export function FamilyGiftManagementPage({
                 <button
                   type="button"
                   onClick={() => handleSelectSection('gold')}
-                  className="text-left rounded-2xl bg-[#FAF1DC] border border-[#E8E7E4] p-4 hover:shadow-sm transition"
+                  className="text-left rounded-2xl bg-[#FAF1DC] dark:bg-amber-950/40 border border-[#E8E7E4] dark:border-slate-800 p-4 hover:shadow-sm transition"
                 >
-                  <Sparkles className="w-5 h-5 text-[#C9952A] mb-1.5" />
-                  <div className="text-2xl font-bold text-[#17171C]">
+                  <Sparkles className="w-5 h-5 text-[#C9952A] dark:text-amber-300 mb-1.5" />
+                  <div className="text-xl sm:text-2xl font-bold text-[#17171C] dark:text-white">
                     {formatNumber(giftStats.goldCount || 0)}
                   </div>
-                  <div className="text-xs font-medium text-[#64748B]">Gold Gifts</div>
-                  <div className="text-[11px] text-[#9A6B11] mt-1 font-semibold">
+                  <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">Gold Gifts</div>
+                  <div className="text-[11px] text-[#9A6B11] dark:text-amber-300 mt-1 font-semibold">
                     View Gold Records →
                   </div>
                 </button>

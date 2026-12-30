@@ -33,8 +33,8 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-8">
+    <div className="min-h-[100dvh] flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 p-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-8">
         <div className="flex flex-col items-center text-center mb-6">
           <img src="/logo.png" alt="Gift Project" className="h-14 w-14 rounded-2xl object-contain bg-white p-1 shadow-lg mb-3" />
           <h1 className="text-2xl font-bold text-slate-900">Gift Project</h1>

@@ -13,6 +13,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  Legend,
   PieChart,
   Pie,
   Cell,
@@ -407,12 +408,13 @@ export function DashboardPage() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={onboardingStatus} dataKey="count" nameKey="stage" cx="50%" cy="50%" outerRadius={88} label>
+                <Pie data={onboardingStatus} dataKey="count" nameKey="stage" cx="50%" cy="50%" outerRadius={72}>
                   {onboardingStatus.map((_: unknown, idx: number) => (
                     <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
                   ))}
                 </Pie>
                 <Tooltip />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
               </PieChart>
             </ResponsiveContainer>
           </div>

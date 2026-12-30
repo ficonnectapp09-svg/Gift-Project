@@ -186,20 +186,20 @@ export function UserEventsModulePage() {
                         <MapPin className="w-3.5 h-3.5" />
                         {ev.venue || '—'}
                       </p>
-                      <div className="grid grid-cols-3 gap-2 pt-2 text-center">
-                        <div className="rounded-xl bg-[#FAF9F6] p-2">
-                          <p className="text-[10px] text-[#64748B]">Guests</p>
-                          <p className="text-xs font-bold">{ev.summary?.guestCount ?? 0}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 text-center">
+                        <div className="rounded-xl bg-[#FAF9F6] dark:bg-slate-800 p-2">
+                          <p className="text-[10px] text-[#64748B] dark:text-slate-400">Guests</p>
+                          <p className="text-xs font-bold text-[#17171C] dark:text-white">{ev.summary?.guestCount ?? 0}</p>
                         </div>
-                        <div className="rounded-xl bg-[#E2F3EB]/70 p-2">
-                          <p className="text-[10px] text-[#64748B]">Money Received</p>
-                          <p className="text-xs font-bold text-[#075A46]">
+                        <div className="rounded-xl bg-[#E2F3EB]/70 dark:bg-emerald-950/40 p-2">
+                          <p className="text-[10px] text-[#64748B] dark:text-slate-400">Money Received</p>
+                          <p className="text-xs font-bold text-[#075A46] dark:text-emerald-300">
                             ₹{Number(ev.summary?.totalConfirmedMoi || 0).toLocaleString('en-IN')}
                           </p>
                         </div>
-                        <div className="rounded-xl bg-[#F6E4E8]/70 p-2">
-                          <p className="text-[10px] text-[#64748B]">Gifts Received</p>
-                          <p className="text-xs font-bold text-[#780B2C]">{ev.summary?.physicalCount ?? 0}</p>
+                        <div className="rounded-xl bg-[#F6E4E8]/70 dark:bg-rose-950/40 p-2">
+                          <p className="text-[10px] text-[#64748B] dark:text-slate-400">Gifts Received</p>
+                          <p className="text-xs font-bold text-[#780B2C] dark:text-rose-300">{ev.summary?.physicalCount ?? 0}</p>
                         </div>
                       </div>
                     </div>

@@ -71,11 +71,11 @@ export function ProfilePage() {
   return (
     <div className="max-w-xl space-y-5">
       <h1 className="text-2xl font-bold">Account Profile</h1>
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-ivory-300 dark:border-slate-800 p-6 space-y-3 text-sm">
-        <div className="flex justify-between"><span className="text-slate-500">Name</span><strong>{user?.name || user?.fullName || '—'}</strong></div>
-        <div className="flex justify-between"><span className="text-slate-500">Email</span><strong>{user?.email || '—'}</strong></div>
-        <div className="flex justify-between"><span className="text-slate-500">Mobile</span><strong>{user?.phone || '—'}</strong></div>
-        <div className="flex justify-between"><span className="text-slate-500">Role</span><strong>{getRoleDisplayLabel(role)}</strong></div>
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-ivory-300 dark:border-slate-800 p-5 sm:p-6 space-y-3 text-sm">
+        <div className="flex flex-wrap justify-between gap-2"><span className="text-slate-500">Name</span><strong className="min-w-0 break-words text-right">{user?.name || user?.fullName || '—'}</strong></div>
+        <div className="flex flex-wrap justify-between gap-2"><span className="text-slate-500">Email</span><strong className="min-w-0 break-all text-right">{user?.email || '—'}</strong></div>
+        <div className="flex flex-wrap justify-between gap-2"><span className="text-slate-500">Mobile</span><strong className="min-w-0 break-all text-right">{user?.phone || '—'}</strong></div>
+        <div className="flex flex-wrap justify-between gap-2"><span className="text-slate-500">Role</span><strong className="min-w-0 text-right">{getRoleDisplayLabel(role)}</strong></div>
       </div>
     </div>
   );
@@ -86,14 +86,14 @@ export function SettingsPage() {
   return (
     <div className="max-w-xl space-y-5">
       <h1 className="text-2xl font-bold">Settings</h1>
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-ivory-300 dark:border-slate-800 p-6 flex items-center justify-between">
-        <div>
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-ivory-300 dark:border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
           <div className="font-semibold text-sm">Appearance Theme</div>
           <div className="text-xs text-slate-500">Switch between Ivory Light and Velvet Dark modes</div>
         </div>
         <button
           onClick={toggleDark}
-          className="px-4 py-2 rounded-xl bg-bride-600 text-white text-xs font-semibold"
+          className="px-4 py-2 rounded-xl bg-bride-600 text-white text-xs font-semibold shrink-0"
         >
           {isDark ? 'Switch to Light' : 'Switch to Dark'}
         </button>

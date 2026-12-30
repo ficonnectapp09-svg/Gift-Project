@@ -72,7 +72,7 @@ export function SettingsPage() {
           ) : (
             settings.map((s) => (
               <div key={String(s._id)} className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div>
                     <span className="font-bold text-sm text-slate-900">{String(s.settingKey)}</span>
                     <span className="ml-2 text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">{String(s.section)} • v{Number(s.version)}</span>

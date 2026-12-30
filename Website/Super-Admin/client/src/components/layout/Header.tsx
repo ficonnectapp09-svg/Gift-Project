@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Bell, ChevronDown, KeyRound, LogOut, Menu, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -19,6 +19,27 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
   const [notifications, setNotifications] = useState<Record<string, unknown>[]>([]);
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
   const [savingPw, setSavingPw] = useState(false);
+  const notifRef = useRef<HTMLDivElement>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (notifRef.current && !notifRef.current.contains(e.target as Node)) setNotifOpen(false);
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) setProfileOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setNotifOpen(false);
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   useEffect(() => {
     if (hasPermission('notifications:read')) {
@@ -51,30 +72,30 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
 
   return (
     <>
-      <header className="h-[72px] shrink-0 bg-white border-b border-[#E8E7E4] px-4 lg:px-6 flex items-center justify-between z-30 no-print">
-        <div className="flex items-center gap-3">
+      <header className="h-[72px] shrink-0 bg-white border-b border-[#E8E7E4] px-4 lg:px-6 flex items-center justify-between gap-2 z-30 no-print">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={onMenuClick}
-            className="lg:hidden p-2 rounded-lg text-[#17171C] hover:bg-[#FAF9F6]"
+            className="lg:hidden p-2 rounded-lg text-[#17171C] hover:bg-[#FAF9F6] shrink-0"
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <img src="/logo.png" alt="Gift Project" className="h-9 w-9 object-contain shrink-0" />
-            <span className="text-lg font-bold tracking-tight text-[#17171C]">Gift Project</span>
+            <span className="text-base sm:text-lg font-bold tracking-tight text-[#17171C] truncate">Gift Project</span>
           </div>
           {user?.familySideScope ? (
-            <span className="hidden sm:inline-flex text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FAF1DC] text-[#780B2C] border border-[#E8E7E4] capitalize">
+            <span className="hidden sm:inline-flex shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FAF1DC] text-[#780B2C] border border-[#E8E7E4] capitalize">
               Side: {user.familySideScope}
             </span>
           ) : null}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {hasPermission('notifications:read') ? (
-            <div className="relative">
+            <div ref={notifRef} className="relative">
               <button
                 type="button"
                 onClick={() => {
@@ -90,7 +111,7 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
                 ) : null}
               </button>
               {notifOpen ? (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl border border-slate-200 shadow-lg p-3 z-50">
+                <div className="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-[76px] sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-xl border border-slate-200 shadow-lg p-3 z-50">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                     <span className="text-xs font-semibold text-slate-800">Unread Notifications</span>
                     <button
@@ -121,7 +142,7 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
             </div>
           ) : null}
 
-          <div className="relative">
+          <div ref={profileRef} className="relative">
             <button
               type="button"
               onClick={() => {

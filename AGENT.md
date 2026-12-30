@@ -321,3 +321,20 @@
 - **Verification**:
   - `Backend` (`npm run build`) and `Website/User` (`npm run build`) passed with exit code `0`.
   - Live API checks on `http://localhost:5000/api/v1`: `/health` -> `200`, nonexistent code -> `404`, malformed code -> `400`, `/user-portal/dashboard` & `/user-portal/events` strictly invitation-scoped (`upcomingEvents=0`, `completedEvents=1`, `events=0` for demo user).
+
+
+## Responsive UI/UX Audit & Fixes Across All 4 Websites (320px–2560px)
+- **Super Admin (`Website/Super-Admin/client`)**:
+  - Updated `components/layout/Header.tsx` (responsive `fixed sm:absolute` notification popover, click-outside & `Escape` close, `min-w-0`/`truncate` brand title, `shrink-0` controls), `Sidebar.tsx` (`Escape` + body scroll lock on mobile drawer), `DashboardLayout.tsx` (fluid `w-full min-w-0 max-w-none`), `Modal.tsx` (`items-start sm:items-center`, `max-h-[90dvh]`, body scroll lock, internal popover safety), `ToastContext.tsx` (`left-4 right-4 sm:left-auto`), and `DateTimePickers.tsx` (`max-w-[calc(100vw-2rem)]`, `w-full sm:w-44`, light-only styling).
+  - Updated `pages/EventTypesPage.tsx` (`overflow-x-auto` + `min-w-[680px]` table), `LoginPage.tsx` (`min-h-[100dvh]`, `p-5 sm:p-8`), `OrganizersPage.tsx`, `GoldRatesPage.tsx`, `SettingsPage.tsx`, and `FinancePage.tsx` (`flex-wrap gap-2`).
+- **Event Organizer (`Website/Event-Organizer`)**:
+  - Updated `src/index.css` (`overflow-x-hidden`), `Header.tsx`, `Sidebar.tsx` (`Escape` + body scroll lock), `DashboardLayout.tsx` (fluid full-width container), `Modal.tsx` (scroll lock, `Escape`, `max-h-[90dvh]`, `min-w-0 truncate`), `ToastContext.tsx`, `DataTable.tsx` (`flex-wrap` pagination), and `DateTimePickers.tsx`.
+  - Updated `pages/auth/{LoginPage,RegisterPage}.tsx`, `ReferralCodePage.tsx` (`flex-wrap`, `min-w-0`, `grid-cols-1 sm:grid-cols-3`), `SettlementRequestsPage.tsx`, `WeddingsPage.tsx` (`min-w-0` on lookup inputs), and `DashboardPage.tsx` (`PieChart` `outerRadius={72}` + `Legend`).
+- **Family Website (`Website/Family-Website`)**:
+  - Updated `index.html`, `src/index.css` (`Noto Sans Tamil` fallback, `overflow-x: hidden`), `FamilyLogo.tsx`, `ToastContext.tsx`, `AppLayout.tsx` (`Escape` + scroll lock on mobile drawer, `dark:` active nav/close styles, fluid full-width container, 40px+ mobile icon targets), and `DateTimePickers.tsx` (`max-w-[calc(100vw-2rem)]`, `dark:bg-slate-900` on `<select>`).
+  - Updated `pages/auth/LoginPage.tsx`, `FamilyDashboardPage.tsx` (`grid-cols-1 sm:grid-cols-3` Lifetime grid, `max-h-[90dvh] overflow-y-auto` onboarding modal, `dark:` variants), `FamilyGiftManagementPage.tsx`, `SharedPages.tsx`, and `EventsInvitationsAttendancePage.tsx`.
+- **User Website (`Website/User`)**:
+  - Updated `src/index.css` (`Noto Sans Tamil`, `overflow-x-hidden`), `Layout.tsx` (`min-w-0 truncate` brand for Tamil at 320px–430px, `shrink-0` controls, `max-h-[calc(100dvh-72px)] overflow-y-auto` mobile drawer), and `DateTimePickers.tsx`.
+  - Updated `UserGiftsModulePage.tsx` (`flex-wrap` tabs), `UserEventsModulePage.tsx` (`grid-cols-1 sm:grid-cols-3` + `dark:` text/bg), `UserHistoryModulePage.tsx` (`dark:` text/bg), and `ScanQrPage.tsx` (`min-w-0` input).
+- **Verification**:
+  - Production builds (`npm run build`) passed (`exit code 0`) for `Website/Super-Admin/client`, `Website/Event-Organizer`, `Website/Family-Website`, and `Website/User`.

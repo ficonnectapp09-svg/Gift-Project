@@ -76,7 +76,7 @@ export function DataTable<T>({
         </table>
       </div>
       {onPageChange && totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 border-t border-slate-200 bg-slate-50/60 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-slate-200 bg-slate-50/60 text-xs text-slate-600">
           <span>
             Page {page} of {totalPages}
             {typeof total === 'number' ? ` (${total} total)` : ''}

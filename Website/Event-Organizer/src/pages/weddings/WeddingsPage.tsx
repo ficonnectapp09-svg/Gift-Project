@@ -384,14 +384,14 @@ export function WeddingsPage() {
                 <input required placeholder="Bride Name *" value={createForm.brideName} onChange={(e) => setCreateForm((p) => ({ ...p, brideName: e.target.value }))} className="w-full px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                 <input required placeholder="Bride Family Head *" value={createForm.brideFamilyHead} onChange={(e) => setCreateForm((p) => ({ ...p, brideFamilyHead: e.target.value }))} className="w-full px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                 <div className="flex gap-1">
-                  <input placeholder="Verified User Mobile" value={createForm.bridePhone} onChange={(e) => setCreateForm((p) => ({ ...p, bridePhone: e.target.value }))} className="flex-1 px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
+                  <input placeholder="Verified User Mobile" value={createForm.bridePhone} onChange={(e) => setCreateForm((p) => ({ ...p, bridePhone: e.target.value }))} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                   <button
                     type="button"
                     onClick={async () => {
                       const res = await organizerApi.lookupUserByPhone(createForm.bridePhone).catch(() => null);
                       setLookupResult((p) => ({ ...p, bride: res }));
                     }}
-                    className="px-2.5 py-1.5 rounded-xl bg-[#780B2C] text-white font-semibold"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#780B2C] text-white font-semibold shrink-0"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                   </button>
@@ -407,14 +407,14 @@ export function WeddingsPage() {
                 <input required placeholder="Groom Name *" value={createForm.groomName} onChange={(e) => setCreateForm((p) => ({ ...p, groomName: e.target.value }))} className="w-full px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                 <input required placeholder="Groom Family Head *" value={createForm.groomFamilyHead} onChange={(e) => setCreateForm((p) => ({ ...p, groomFamilyHead: e.target.value }))} className="w-full px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                 <div className="flex gap-1">
-                  <input placeholder="Verified User Mobile" value={createForm.groomPhone} onChange={(e) => setCreateForm((p) => ({ ...p, groomPhone: e.target.value }))} className="flex-1 px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
+                  <input placeholder="Verified User Mobile" value={createForm.groomPhone} onChange={(e) => setCreateForm((p) => ({ ...p, groomPhone: e.target.value }))} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                   <button
                     type="button"
                     onClick={async () => {
                       const res = await organizerApi.lookupUserByPhone(createForm.groomPhone).catch(() => null);
                       setLookupResult((p) => ({ ...p, groom: res }));
                     }}
-                    className="px-2.5 py-1.5 rounded-xl bg-[#075A46] text-white font-semibold"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#075A46] text-white font-semibold shrink-0"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                   </button>
@@ -431,14 +431,14 @@ export function WeddingsPage() {
               <input required placeholder="Honoree Name *" value={createForm.honoreeName} onChange={(e) => setCreateForm((p) => ({ ...p, honoreeName: e.target.value }))} className="px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
               <input required placeholder="Host Family Head *" value={createForm.hostFamilyHead} onChange={(e) => setCreateForm((p) => ({ ...p, hostFamilyHead: e.target.value }))} className="px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
               <div className="sm:col-span-2 flex gap-2">
-                <input placeholder="Verified Host User Mobile" value={createForm.hostPhone} onChange={(e) => setCreateForm((p) => ({ ...p, hostPhone: e.target.value }))} className="flex-1 px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
+                <input placeholder="Verified Host User Mobile" value={createForm.hostPhone} onChange={(e) => setCreateForm((p) => ({ ...p, hostPhone: e.target.value }))} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#E8E7E4] bg-white" />
                 <button
                   type="button"
                   onClick={async () => {
                     const res = await organizerApi.lookupUserByPhone(createForm.hostPhone).catch(() => null);
                     setLookupResult((p) => ({ ...p, host: res }));
                   }}
-                  className="px-3 py-2 rounded-xl bg-[#780B2C] text-white font-semibold"
+                  className="px-3 py-2 rounded-xl bg-[#780B2C] text-white font-semibold shrink-0"
                 >
                   Verify User
                 </button>

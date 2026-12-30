@@ -82,11 +82,11 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <img src="/logo.png" alt="Gift Project" className="w-12 h-12 rounded-2xl object-contain bg-white p-1 shadow-md border border-slate-200" />
-          <div>
+    <div className="min-h-[100dvh] bg-gradient-to-br from-brand-50 via-white to-slate-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8">
+        <div className="flex items-center gap-3 mb-6 min-w-0">
+          <img src="/logo.png" alt="Gift Project" className="w-12 h-12 rounded-2xl object-contain bg-white p-1 shadow-md border border-slate-200 shrink-0" />
+          <div className="min-w-0">
             <h1 className="text-xl font-bold text-slate-900">Event Organizer Portal</h1>
             <p className="text-xs text-slate-500">Gift Project — Event, Moi Collection &amp; Gift Platform</p>
           </div>

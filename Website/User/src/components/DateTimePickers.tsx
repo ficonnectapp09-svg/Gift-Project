@@ -170,7 +170,7 @@ export function DatePickerField({
       {error && <p className="text-[11px] text-rose-600 mt-1">{error}</p>}
 
       {open && !isLocked && (
-        <div className="absolute z-50 mt-1.5 w-72 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-3 space-y-3">
+        <div className="absolute left-0 z-50 mt-1.5 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-3 space-y-3">
           <div className="flex items-center justify-between gap-1">
             <button type="button" onClick={prevMonth} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Previous month">
               <ChevronLeft className="w-4 h-4" />
@@ -179,7 +179,7 @@ export function DatePickerField({
               <select
                 value={viewMonth}
                 onChange={(e) => setViewMonth(Number(e.target.value))}
-                className="text-xs font-bold bg-transparent border border-slate-200 dark:border-slate-700 rounded-lg px-1.5 py-1"
+                className="text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1.5 py-1"
               >
                 {MONTHS.map((m, idx) => (
                   <option key={m} value={idx}>{m}</option>
@@ -338,7 +338,7 @@ export function TimePickerField({
       {error && <p className="text-[11px] text-rose-600 mt-1">{error}</p>}
 
       {open && !isLocked && (
-        <div className="absolute z-50 mt-1.5 w-64 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-3 space-y-3">
+        <div className="absolute left-0 z-50 mt-1.5 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-3 space-y-3">
           <div className="grid grid-cols-3 gap-2 text-xs">
             <div>
               <p className="text-[10px] font-bold text-slate-400 mb-1">Hour</p>
@@ -349,7 +349,7 @@ export function TimePickerField({
                   setHour(next);
                   commit(next, minute, period);
                 }}
-                className="w-full px-2 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"
+                className="w-full px-2 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
               >
                 {[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((h) => (
                   <option key={h} value={h}>{pad2(h)}</option>
@@ -429,14 +429,14 @@ export function DateRangePicker({
         onChange={onChangeStart}
         maxDate={endDate || undefined}
         placeholder="From (DD/MM/YYYY)"
-        className="w-44"
+        className="w-full sm:w-44"
       />
       <DatePickerField
         value={endDate}
         onChange={onChangeEnd}
         minDate={startDate || undefined}
         placeholder="To (DD/MM/YYYY)"
-        className="w-44"
+        className="w-full sm:w-44"
       />
     </div>
   );
